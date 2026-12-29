@@ -26,12 +26,12 @@ src/
 
 ## Content Types
 
-| Route                            | Directory        | Key fields                                                                                 | Guide                  |
-| -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------ | ---------------------- |
-| `/members/<group>/<slug>`        | `src/members/`   | `name`, `role` (dated), `category`, `order`, `github`, `interests`                         | `members/readme.md`    |
-| `/projects`, `/projects/<slug>`  | `src/projects/`  | `title`, `description`, `status`, `year`, `tags`, `repo`, `demo`, `license`, `home_order` | `projects/readme.md`   |
-| `/news`, `/news/<slug>`          | `src/news/`      | `title`, `date` (quoted `YYYY-MM-DD`), `tags`, `description`                               | `news/readme.md`       |
-| `/positions`, `/positions/<slug>` | `src/positions/` | `title`, `description`, `type`, `requirements`, `email`                                     | `positions/readme.md`  |
+| Route                             | Directory        | Key fields                                                                                | Guide                 |
+| --------------------------------- | ---------------- | ----------------------------------------------------------------------------------------- | --------------------- |
+| `/members/<group>/<slug>`         | `src/members/`   | `name`, `role` (dated), `category`, `order`, `github`, `interests`                        | `members/readme.md`   |
+| `/projects`, `/projects/<slug>`   | `src/projects/`  | `title`, `description`, `status`, `year`, `tags`, `repo`, `demo`, `license`, `home_order` | `projects/readme.md`  |
+| `/news`, `/news/<slug>`           | `src/news/`      | `title`, `date` (quoted `YYYY-MM-DD`), `tags`, `description`                              | `news/readme.md`      |
+| `/positions`, `/positions/<slug>` | `src/positions/` | `title`, `description`, `type`, `requirements`, `email`                                   | `positions/readme.md` |
 
 Publications are not part of this site (`/publications` answers with the 404 page).
 

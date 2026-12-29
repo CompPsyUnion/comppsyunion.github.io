@@ -1,7 +1,7 @@
 <template>
   <section class="cpu-stats" aria-labelledby="cpu-stats-title">
     <div class="container">
-      <h2 id="cpu-stats-title" class="sr-only">{{ t('cpu.stats.title') }}</h2>
+      <h2 id="cpu-stats-title" class="sr-only">{{ t("cpu.stats.title") }}</h2>
 
       <div class="cpu-stats__grid">
         <div
@@ -11,7 +11,10 @@
           data-reveal
           :style="{ '--i': i }"
         >
-          <span class="sr-only">{{ t(`cpu.stats.${tile}`) }} {{ t(`cpu.stats.${tile}Label`) }}</span>
+          <span class="sr-only"
+            >{{ t(`cpu.stats.${tile}`) }}
+            {{ t(`cpu.stats.${tile}Label`) }}</span
+          >
           <CpuMegaWord
             class="cpu-stats__number"
             :word="t(`cpu.stats.${tile}`)"
@@ -20,21 +23,25 @@
             fill="var(--cpu-stat-word)"
           />
           <span class="cpu-stats__label">
-            <i class="cpu-marker" aria-hidden="true"></i>{{ t(`cpu.stats.${tile}Label`) }}
+            <i class="cpu-marker" aria-hidden="true"></i
+            >{{ t(`cpu.stats.${tile}Label`) }}
           </span>
           <span class="cpu-stats__note">{{ t(`cpu.stats.${tile}Note`) }}</span>
         </div>
       </div>
 
       <p class="cpu-stats__sources">
-        <span class="cpu-stats__sources-label">{{ t('cpu.stats.sources') }}</span>
+        <span class="cpu-stats__sources-label">{{
+          t("cpu.stats.sources")
+        }}</span>
         <a
           v-for="source in sources"
           :key="source.href"
           :href="source.href"
           target="_blank"
           rel="noopener"
-        >{{ source.label }}</a>
+          >{{ source.label }}</a
+        >
       </p>
     </div>
   </section>
@@ -45,30 +52,33 @@
  * Stats strip — every number is sourced (links under the grid). The numbers
  * are outlined→solid mega words that flip when the tile reveals.
  */
-const { t } = useI18n()
-const activeLocale = useActiveLocale()
+const { t } = useI18n();
+const activeLocale = useActiveLocale();
 
-const tiles = ['repos', 'sessions', 'hackathon', 'societies'] as const
+const tiles = ["repos", "sessions", "hackathon", "societies"] as const;
 
 const sources = computed(() => {
-  const zh = activeLocale.value === 'zh-CN'
+  const zh = activeLocale.value === "zh-CN";
   return [
-    { label: t('cpu.stats.source1'), href: 'https://github.com/CompPsyUnion' },
-    { label: t('cpu.stats.source2'), href: 'https://github.com/CompPsyUnion/2526-weekly-session' },
+    { label: t("cpu.stats.source1"), href: "https://github.com/CompPsyUnion" },
     {
-      label: t('cpu.stats.source3'),
-      href: zh
-        ? 'https://www.nottingham.edu.cn/cn/science-engineering/news/article.aspx?id=a80aaa0e-0d11-4298-9275-d8256b2778cc&language=zh'
-        : 'https://www.nottingham.edu.cn/en/science-engineering/news/article.aspx?id=a80aaa0e-0d11-4298-9275-d8256b2778cc&language=en-GB',
+      label: t("cpu.stats.source2"),
+      href: "https://github.com/CompPsyUnion/2526-weekly-session",
     },
     {
-      label: t('cpu.stats.source4'),
+      label: t("cpu.stats.source3"),
       href: zh
-        ? 'https://www.nottingham.edu.cn/cn/university-life/home.aspx'
-        : 'https://www.nottingham.edu.cn/en/university-life/home.aspx',
+        ? "https://www.nottingham.edu.cn/cn/science-engineering/news/article.aspx?id=a80aaa0e-0d11-4298-9275-d8256b2778cc&language=zh"
+        : "https://www.nottingham.edu.cn/en/science-engineering/news/article.aspx?id=a80aaa0e-0d11-4298-9275-d8256b2778cc&language=en-GB",
     },
-  ]
-})
+    {
+      label: t("cpu.stats.source4"),
+      href: zh
+        ? "https://www.nottingham.edu.cn/cn/university-life/home.aspx"
+        : "https://www.nottingham.edu.cn/en/university-life/home.aspx",
+    },
+  ];
+});
 </script>
 
 <style scoped>

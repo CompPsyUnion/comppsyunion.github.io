@@ -12,26 +12,50 @@
     <div class="container project-page__container">
       <!-- Back button -->
       <NuxtLink to="/projects" class="project__back">
-        <ArrowLeft class="icon-inline" theme="outline" :size="16" fill="currentColor" :stroke-width="2" />
-        {{ t('projects.backTo') }}
+        <ArrowLeft
+          class="icon-inline"
+          theme="outline"
+          :size="16"
+          fill="currentColor"
+          :stroke-width="2"
+        />
+        {{ t("projects.backTo") }}
       </NuxtLink>
 
       <!-- Project Header -->
       <div class="project-header animate-fade-in-up">
         <div class="project-header__image-wrapper" v-if="projectImage">
-          <ProgressiveImage :src="projectImage" :alt="project.title" mode="fluid" />
+          <ProgressiveImage
+            :src="projectImage"
+            :alt="project.title"
+            mode="fluid"
+          />
         </div>
         <div class="project-header__info">
-          <span v-if="project.status" class="project-header__badge" :class="`badge-${project.status}`">
+          <span
+            v-if="project.status"
+            class="project-header__badge"
+            :class="`badge-${project.status}`"
+          >
             {{ statusLabel }}
           </span>
           <h1 class="project-header__name">{{ project.title }}</h1>
-          <p v-if="project.year" class="project-header__year">{{ project.year }}</p>
+          <p v-if="project.year" class="project-header__year">
+            {{ project.year }}
+          </p>
         </div>
       </div>
 
       <!-- Meta bar: repository, live demo, tags, licence (CPU project frontmatter) -->
-      <div v-if="project.repo || project.demo || project.tags?.length || project.license" class="project-meta">
+      <div
+        v-if="
+          project.repo ||
+          project.demo ||
+          project.tags?.length ||
+          project.license
+        "
+        class="project-meta"
+      >
         <a
           v-if="project.repo"
           :href="`https://github.com/CompPsyUnion/${project.repo}`"
@@ -39,8 +63,13 @@
           rel="noopener"
           class="btn btn-primary"
         >
-          <Github class="icon-inline" theme="outline" :size="18" :stroke-width="3" />
-          {{ t('projects.openGithub') }}
+          <Github
+            class="icon-inline"
+            theme="outline"
+            :size="18"
+            :stroke-width="3"
+          />
+          {{ t("projects.openGithub") }}
         </a>
         <a
           v-if="project.demo"
@@ -49,19 +78,31 @@
           rel="noopener"
           class="btn btn-secondary"
         >
-          {{ t('projects.visitDemo') }}
-          <LinkOut class="icon-inline" theme="outline" :size="14" :stroke-width="3" />
+          {{ t("projects.visitDemo") }}
+          <LinkOut
+            class="icon-inline"
+            theme="outline"
+            :size="14"
+            :stroke-width="3"
+          />
         </a>
         <dl class="project-meta__facts">
-          <div v-if="project.tags && project.tags.length" class="project-meta__row">
-            <dt>{{ t('projects.tags') }}</dt>
+          <div
+            v-if="project.tags && project.tags.length"
+            class="project-meta__row"
+          >
+            <dt>{{ t("projects.tags") }}</dt>
             <dd>
-              <span v-for="tag in project.tags" :key="tag" class="chip">{{ tag }}</span>
+              <span v-for="tag in project.tags" :key="tag" class="chip">{{
+                tag
+              }}</span>
             </dd>
           </div>
           <div v-if="project.license" class="project-meta__row">
-            <dt>{{ t('projects.license') }}</dt>
-            <dd><span class="chip">{{ project.license }}</span></dd>
+            <dt>{{ t("projects.license") }}</dt>
+            <dd>
+              <span class="chip">{{ project.license }}</span>
+            </dd>
           </div>
         </dl>
       </div>
@@ -71,10 +112,19 @@
         <!-- Description — only render when the body has renderable content;
              an empty .md parses to a { children: [] } AST that would otherwise
              make <ContentRenderer> dump its props as JSON. -->
-        <div v-if="project.body?.children?.length" class="project-section animate-fade-in-up delay-200">
+        <div
+          v-if="project.body?.children?.length"
+          class="project-section animate-fade-in-up delay-200"
+        >
           <div class="project-section__header">
-            <FileStaff class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="2.8" />
-            <h2>{{ t('projects.aboutProject') }}</h2>
+            <FileStaff
+              class="icon-inline"
+              theme="outline"
+              :size="20"
+              fill="currentColor"
+              :stroke-width="2.8"
+            />
+            <h2>{{ t("projects.aboutProject") }}</h2>
           </div>
           <div class="project-section__body project-section__body--content">
             <ContentRenderer :value="project" />
@@ -88,10 +138,18 @@
   <div v-else class="not-found-page">
     <div class="container">
       <div class="not-found">
-        <Help class="icon-inline" theme="outline" :size="80" fill="var(--color-accent)" :stroke-width="3" />
-        <h1>{{ t('projects.notFound') }}</h1>
-        <p>{{ t('projects.notFoundDesc') }}</p>
-        <NuxtLink to="/projects" class="btn btn-primary">{{ t('projects.browseAll') }}</NuxtLink>
+        <Help
+          class="icon-inline"
+          theme="outline"
+          :size="80"
+          fill="var(--color-accent)"
+          :stroke-width="3"
+        />
+        <h1>{{ t("projects.notFound") }}</h1>
+        <p>{{ t("projects.notFoundDesc") }}</p>
+        <NuxtLink to="/projects" class="btn btn-primary">{{
+          t("projects.browseAll")
+        }}</NuxtLink>
       </div>
     </div>
   </div>
@@ -105,72 +163,90 @@
  *     `tags` and `license` as link buttons and chips. Everything else — the
  *     fetch, the 404, provide('contentId'), useHead — is the layer's.
  */
-import ArrowLeft from '@icon-park/vue-next/es/icons/ArrowLeft'
-import FileStaff from '@icon-park/vue-next/es/icons/FileStaff'
-import Help from '@icon-park/vue-next/es/icons/Help'
-import Github from '@icon-park/vue-next/es/icons/Github'
-import LinkOut from '@icon-park/vue-next/es/icons/LinkOut'
+import ArrowLeft from "@icon-park/vue-next/es/icons/ArrowLeft";
+import FileStaff from "@icon-park/vue-next/es/icons/FileStaff";
+import Help from "@icon-park/vue-next/es/icons/Help";
+import Github from "@icon-park/vue-next/es/icons/Github";
+import LinkOut from "@icon-park/vue-next/es/icons/LinkOut";
 
-const { t } = useI18n()
-const { $i18n } = useNuxtApp()
-const defaultLocale = useDefaultLocale()
-const locale = computed(() => (route.query.lang as string) || ($i18n as any)?.locale?.value || 'en')
-const route = useRoute()
-const config = useRuntimeConfig()
+const { t } = useI18n();
+const { $i18n } = useNuxtApp();
+const defaultLocale = useDefaultLocale();
+const locale = computed(
+  () => (route.query.lang as string) || ($i18n as any)?.locale?.value || "en",
+);
+const route = useRoute();
+const config = useRuntimeConfig();
 
 // Get project by file path
 // For catch-all route [...slug], params.slug is an array
 const slug = computed(() => {
-  const slugParam = route.params.slug
-  return Array.isArray(slugParam) ? slugParam.join('/') : slugParam
-})
+  const slugParam = route.params.slug;
+  return Array.isArray(slugParam) ? slugParam.join("/") : slugParam;
+});
 
-const { data: projectData } = await useAsyncData(`project-${slug.value}-${locale.value}`, async () => {
-  try {
-    const fullPath = `/projects/${slug.value}`
-    return await findOneContentDoc(fullPath, locale.value, defaultLocale)
-  } catch (e) {
-    console.error('Error fetching project:', e)
-    return null
-  }
-}, {
-  watch: [slug, locale]
-})
+const { data: projectData } = await useAsyncData(
+  `project-${slug.value}-${locale.value}`,
+  async () => {
+    try {
+      const fullPath = `/projects/${slug.value}`;
+      return await findOneContentDoc(fullPath, locale.value, defaultLocale);
+    } catch (e) {
+      console.error("Error fetching project:", e);
+      return null;
+    }
+  },
+  {
+    watch: [slug, locale],
+  },
+);
 
-const project = computed(() => projectData.value)
+const project = computed(() => projectData.value);
 
 const statusLabel = computed(() => {
-  const status = project.value?.status as string | undefined
-  if (!status) return ''
-  const key = `projects.status${status.charAt(0).toUpperCase()}${status.slice(1)}`
-  return t(key)
-})
+  const status = project.value?.status as string | undefined;
+  if (!status) return "";
+  const key = `projects.status${status.charAt(0).toUpperCase()}${status.slice(1)}`;
+  return t(key);
+});
 
 // Provide content ID for ProseImg/ProseVideo to resolve relative asset paths
-provide('contentId', computed(() => project.value?._id || ''))
+provide(
+  "contentId",
+  computed(() => project.value?._id || ""),
+);
 
 const projectImage = computed(() => {
-  const resolved = resolveContentImage(project.value?.image, project.value?._id)
-  if (!resolved) return ''
-  const basePath = (config.app as { baseURL?: string }).baseURL || ''
-  if (!basePath || basePath === '/') return resolved
-  if (/^(https?:)?\/\//.test(resolved) || resolved.startsWith('data:')) return resolved
-  return basePath.replace(/\/+$/, '') + resolved
-})
+  const resolved = resolveContentImage(
+    project.value?.image,
+    project.value?._id,
+  );
+  if (!resolved) return "";
+  const basePath = (config.app as { baseURL?: string }).baseURL || "";
+  if (!basePath || basePath === "/") return resolved;
+  if (/^(https?:)?\/\//.test(resolved) || resolved.startsWith("data:"))
+    return resolved;
+  return basePath.replace(/\/+$/, "") + resolved;
+});
 
 useHead({
-  title: computed(() => project.value ? `${project.value.title} - ${t('site.shortName')}` : 'Project Not Found'),
+  title: computed(() =>
+    project.value
+      ? `${project.value.title} - ${t("site.shortName")}`
+      : "Project Not Found",
+  ),
   meta: computed(() => {
-    const description = project.value?.description || project.value?.body
-      ? (typeof (project.value.description || project.value.body) === 'string'
-          ? (project.value.description || project.value.body).substring(0, 160).replace(/<[^>]*>/g, '')
-          : `${t('site.shortName')} project`)
-      : `${t('site.shortName')} project page`
-    return [
-      { name: 'description', content: description }
-    ]
-  })
-})
+    const description =
+      project.value?.description || project.value?.body
+        ? typeof (project.value.description || project.value.body) === "string"
+          ? (project.value.description || project.value.body)
+              .substring(0, 160)
+              .replace(/<[^>]*>/g, "")
+          : `${t("site.shortName")} project`
+        : `${t("site.shortName")} project page`;
+    return [{ name: "description", content: description }];
+  }),
+});
 </script>
 
 <style scoped>
@@ -188,7 +264,11 @@ useHead({
 .project__bg {
   position: fixed;
   inset: 0;
-  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-alt) 0%,
+    var(--color-bg) 100%
+  );
   z-index: -2;
   pointer-events: none;
 }
@@ -397,7 +477,7 @@ useHead({
 }
 
 .project-section__body--content :deep(li::before) {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0.5em;

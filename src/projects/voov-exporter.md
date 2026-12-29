@@ -12,6 +12,6 @@ repo: voov-exporter
 
 A command-line tool that takes a Tencent Meeting cloud-recording link and produces a single self-contained video — MP4 or MKV — with the Chinese subtitles embedded and clickable chapters. It needs Python 3.9 or newer and ffmpeg; nothing else.
 
-### Get started
+## Get started
 
 - Clone the [repository](https://github.com/CompPsyUnion/voov-exporter) and follow its README.

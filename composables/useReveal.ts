@@ -1,4 +1,4 @@
-import type { Ref } from 'vue'
+import type { Ref } from "vue";
 
 /**
  * Scroll reveal for every `[data-reveal]` element under `root`.
@@ -13,45 +13,51 @@ import type { Ref } from 'vue'
  * fire in a headless or embedded browser).
  */
 export function useReveal(root: Ref<HTMLElement | null>) {
-  if (import.meta.server) return
+  if (import.meta.server) return;
 
-  let observer: IntersectionObserver | null = null
-  let safety: ReturnType<typeof setTimeout> | undefined
+  let observer: IntersectionObserver | null = null;
+  let safety: ReturnType<typeof setTimeout> | undefined;
 
   const revealAll = () => {
-    root.value?.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => el.classList.add('is-visible'))
-  }
+    root.value
+      ?.querySelectorAll<HTMLElement>("[data-reveal]")
+      .forEach((el) => el.classList.add("is-visible"));
+  };
 
   onMounted(() => {
-    const scope = root.value
-    if (!scope) return
+    const scope = root.value;
+    if (!scope) return;
 
-    const items = Array.from(scope.querySelectorAll<HTMLElement>('[data-reveal]'))
-    if (items.length === 0) return
+    const items = Array.from(
+      scope.querySelectorAll<HTMLElement>("[data-reveal]"),
+    );
+    if (items.length === 0) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced || typeof IntersectionObserver === 'undefined') {
-      revealAll()
-      return
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      revealAll();
+      return;
     }
 
     observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          entry.target.classList.add('is-visible')
-          observer?.unobserve(entry.target)
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-visible");
+          observer?.unobserve(entry.target);
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' },
-    )
+      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
+    );
 
-    for (const item of items) observer.observe(item)
-    safety = setTimeout(revealAll, 4000)
-  })
+    for (const item of items) observer.observe(item);
+    safety = setTimeout(revealAll, 4000);
+  });
 
   onBeforeUnmount(() => {
-    observer?.disconnect()
-    if (safety) clearTimeout(safety)
-  })
+    observer?.disconnect();
+    if (safety) clearTimeout(safety);
+  });
 }

@@ -66,8 +66,8 @@ Chinese file — the role is the heading of the Members page's sub-sections.
 
 | `category` | Group                  | Route           | Who                                                              |
 | ---------- | ---------------------- | --------------- | ---------------------------------------------------------------- |
-| `ec`       | Executive Committee    | `/members/ec`   | Executive Committee members, grouped by their dated role          |
-| `tech`     | Tech Group             | `/members/tech` | Weekly-session speakers, contributors and other public members    |
+| `ec`       | Executive Committee    | `/members/ec`   | Executive Committee members, grouped by their dated role         |
+| `tech`     | Tech Group             | `/members/tech` | Weekly-session speakers, contributors and other public members   |
 
 The Publicity & Ideation Group (宣传策划部) has no member category: none of its members
 is publicly listed. It still appears in the home page's "How we are organised" card; add

@@ -22,18 +22,18 @@
 </template>
 
 <script setup lang="ts">
-import type { CpuActivityLink } from '~/composables/useCpuActivities'
+import type { CpuActivityLink } from "~/composables/useCpuActivities";
 
 interface Props {
-  index: number
-  title: string
-  desc: string
-  links?: CpuActivityLink[]
+  index: number;
+  title: string;
+  desc: string;
+  links?: CpuActivityLink[];
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
-const number = computed(() => String(props.index).padStart(2, '0'))
+const number = computed(() => String(props.index).padStart(2, "0"));
 </script>
 
 <style scoped>
@@ -67,7 +67,7 @@ const number = computed(() => String(props.index).padStart(2, '0'))
   user-select: none;
 }
 
-html[data-color-mode='dark'] .cpu-act__num {
+html[data-color-mode="dark"] .cpu-act__num {
   color: var(--cpu-yellow);
   -webkit-text-stroke: 0;
 }

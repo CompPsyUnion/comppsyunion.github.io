@@ -12,14 +12,23 @@
     <div class="container position-page__container">
       <!-- Back button -->
       <NuxtLink to="/positions" class="position__back">
-        <ArrowLeft class="icon-inline" theme="outline" :size="16" fill="currentColor" :stroke-width="2" />
-        {{ t('positions.backTo') }}
+        <ArrowLeft
+          class="icon-inline"
+          theme="outline"
+          :size="16"
+          fill="currentColor"
+          :stroke-width="2"
+        />
+        {{ t("positions.backTo") }}
       </NuxtLink>
 
       <!-- Position Header -->
       <div class="position-header animate-fade-in-up">
         <div class="position-header__info">
-          <span v-if="position.type" class="position-header__badge badge-accent">
+          <span
+            v-if="position.type"
+            class="position-header__badge badge-accent"
+          >
             {{ position.type }}
           </span>
           <h1 class="position-header__name">{{ position.title }}</h1>
@@ -31,10 +40,19 @@
         <!-- Description — only render when the body has renderable content;
              an empty .md parses to a { children: [] } AST that would otherwise
              make <ContentRenderer> dump its props as JSON. -->
-        <div v-if="position.body?.children?.length" class="position-section animate-fade-in-up delay-200">
+        <div
+          v-if="position.body?.children?.length"
+          class="position-section animate-fade-in-up delay-200"
+        >
           <div class="position-section__header">
-            <FileStaff class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="2.8" />
-            <h2>{{ t('positions.aboutPosition') }}</h2>
+            <FileStaff
+              class="icon-inline"
+              theme="outline"
+              :size="20"
+              fill="currentColor"
+              :stroke-width="2.8"
+            />
+            <h2>{{ t("positions.aboutPosition") }}</h2>
           </div>
           <div class="position-section__body position-section__body--content">
             <ContentRenderer :value="position" />
@@ -42,26 +60,40 @@
         </div>
 
         <!-- Requirements -->
-        <div v-if="position.requirements" class="position-section animate-fade-in-up delay-300">
+        <div
+          v-if="position.requirements"
+          class="position-section animate-fade-in-up delay-300"
+        >
           <div class="position-section__header">
-            <CheckCorrect class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="2.8" />
-            <h2>{{ t('positions.requirements') }}</h2>
+            <CheckCorrect
+              class="icon-inline"
+              theme="outline"
+              :size="20"
+              fill="currentColor"
+              :stroke-width="2.8"
+            />
+            <h2>{{ t("positions.requirements") }}</h2>
           </div>
           <div class="position-section__body">
             <ul class="requirements-list">
-              <li v-for="(req, index) in position.requirements" :key="index">{{ req }}</li>
+              <li v-for="(req, index) in position.requirements" :key="index">
+                {{ req }}
+              </li>
             </ul>
           </div>
         </div>
 
         <!-- Apply Button -->
         <div v-if="position.email" class="animate-fade-in-up delay-400">
-          <a
-            :href="`mailto:${position.email}`"
-            class="apply-link"
-          >
-            <Mail class="icon-inline" theme="outline" :size="20" fill="currentColor" :stroke-width="3" />
-            {{ t('positions.apply') }}
+          <a :href="`mailto:${position.email}`" class="apply-link">
+            <Mail
+              class="icon-inline"
+              theme="outline"
+              :size="20"
+              fill="currentColor"
+              :stroke-width="3"
+            />
+            {{ t("positions.apply") }}
           </a>
         </div>
       </div>
@@ -72,10 +104,18 @@
   <div v-else class="not-found-page">
     <div class="container">
       <div class="not-found">
-        <Help class="icon-inline" theme="outline" :size="80" fill="var(--color-accent)" :stroke-width="3" />
-        <h1>{{ t('positions.notFound') }}</h1>
-        <p>{{ t('positions.notFoundDesc') }}</p>
-        <NuxtLink to="/positions" class="btn btn-primary">{{ t('positions.browseAll') }}</NuxtLink>
+        <Help
+          class="icon-inline"
+          theme="outline"
+          :size="80"
+          fill="var(--color-accent)"
+          :stroke-width="3"
+        />
+        <h1>{{ t("positions.notFound") }}</h1>
+        <p>{{ t("positions.notFoundDesc") }}</p>
+        <NuxtLink to="/positions" class="btn btn-primary">{{
+          t("positions.browseAll")
+        }}</NuxtLink>
       </div>
     </div>
   </div>
@@ -88,55 +128,70 @@
  * outline reads h1 (title) → h2 (About joining / What we look for) → h3 (body
  * sub-headings) instead of skipping a level. Everything else is the layer's.
  */
-import ArrowLeft from '@icon-park/vue-next/es/icons/ArrowLeft'
-import FileStaff from '@icon-park/vue-next/es/icons/FileStaff'
-import CheckCorrect from '@icon-park/vue-next/es/icons/CheckCorrect'
-import Mail from '@icon-park/vue-next/es/icons/Mail'
-import Help from '@icon-park/vue-next/es/icons/Help'
+import ArrowLeft from "@icon-park/vue-next/es/icons/ArrowLeft";
+import FileStaff from "@icon-park/vue-next/es/icons/FileStaff";
+import CheckCorrect from "@icon-park/vue-next/es/icons/CheckCorrect";
+import Mail from "@icon-park/vue-next/es/icons/Mail";
+import Help from "@icon-park/vue-next/es/icons/Help";
 
-const { t } = useI18n()
-const { $i18n } = useNuxtApp()
-const defaultLocale = useDefaultLocale()
-const locale = computed(() => (route.query.lang as string) || ($i18n as any)?.locale?.value || 'en')
-const route = useRoute()
+const { t } = useI18n();
+const { $i18n } = useNuxtApp();
+const defaultLocale = useDefaultLocale();
+const locale = computed(
+  () => (route.query.lang as string) || ($i18n as any)?.locale?.value || "en",
+);
+const route = useRoute();
 
 // Get position by file path
 // For catch-all route [...slug], params.slug is an array
 const slug = computed(() => {
-  const slugParam = route.params.slug
-  return Array.isArray(slugParam) ? slugParam.join('/') : slugParam
-})
+  const slugParam = route.params.slug;
+  return Array.isArray(slugParam) ? slugParam.join("/") : slugParam;
+});
 
-const { data: positionData } = await useAsyncData(`position-${slug.value}-${locale.value}`, async () => {
-  try {
-    const fullPath = `/positions/${slug.value}`
-    return await findOneContentDoc(fullPath, locale.value, defaultLocale)
-  } catch (e) {
-    console.error('Error fetching position:', e)
-    return null
-  }
-}, {
-  watch: [slug, locale]
-})
+const { data: positionData } = await useAsyncData(
+  `position-${slug.value}-${locale.value}`,
+  async () => {
+    try {
+      const fullPath = `/positions/${slug.value}`;
+      return await findOneContentDoc(fullPath, locale.value, defaultLocale);
+    } catch (e) {
+      console.error("Error fetching position:", e);
+      return null;
+    }
+  },
+  {
+    watch: [slug, locale],
+  },
+);
 
-const position = computed(() => positionData.value)
+const position = computed(() => positionData.value);
 
 // Provide content ID for ProseImg/ProseVideo to resolve relative asset paths
-provide('contentId', computed(() => position.value?._id || ''))
+provide(
+  "contentId",
+  computed(() => position.value?._id || ""),
+);
 
 useHead({
-  title: computed(() => position.value ? `${position.value.title} - ${t('site.shortName')}` : 'Position Not Found'),
+  title: computed(() =>
+    position.value
+      ? `${position.value.title} - ${t("site.shortName")}`
+      : "Position Not Found",
+  ),
   meta: computed(() => {
-    const description = position.value?.description || position.value?.body
-      ? (typeof (position.value.description || position.value.body) === 'string'
-          ? (position.value.description || position.value.body).substring(0, 160).replace(/<[^>]*>/g, '')
-          : `${t('site.shortName')} position`)
-      : `${t('site.shortName')} position page`
-    return [
-      { name: 'description', content: description }
-    ]
-  })
-})
+    const description =
+      position.value?.description || position.value?.body
+        ? typeof (position.value.description || position.value.body) ===
+          "string"
+          ? (position.value.description || position.value.body)
+              .substring(0, 160)
+              .replace(/<[^>]*>/g, "")
+          : `${t("site.shortName")} position`
+        : `${t("site.shortName")} position page`;
+    return [{ name: "description", content: description }];
+  }),
+});
 </script>
 
 <style scoped>
@@ -154,7 +209,11 @@ useHead({
 .position__bg {
   position: fixed;
   inset: 0;
-  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-alt) 0%,
+    var(--color-bg) 100%
+  );
   z-index: -2;
   pointer-events: none;
 }
@@ -183,7 +242,11 @@ useHead({
   height: 200px;
   top: 10%;
   right: 8%;
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-secondary) 100%
+  );
   opacity: 0.12;
   animation-delay: 0s;
 }
@@ -199,7 +262,8 @@ useHead({
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) rotate(0deg);
   }
   50% {
@@ -293,7 +357,11 @@ useHead({
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-lg) var(--spacing-xl);
-  background: linear-gradient(135deg, var(--surface-brand) 0%, var(--surface-brand-strong) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--surface-brand) 0%,
+    var(--surface-brand-strong) 100%
+  );
   border-bottom: 1px solid var(--color-border);
   color: var(--color-on-brand);
 }
@@ -329,7 +397,7 @@ useHead({
 }
 
 .requirements-list li::before {
-  content: '✓';
+  content: "✓";
   position: absolute;
   left: 0;
   color: var(--color-accent);
@@ -386,7 +454,7 @@ useHead({
 }
 
 .position-section__body--content :deep(li::before) {
-  content: '•';
+  content: "•";
   position: absolute;
   left: 0;
   color: var(--color-accent);

@@ -1,15 +1,24 @@
 <template>
   <article class="cpu-proj">
     <div class="cpu-proj__head">
-      <span v-if="status" class="cpu-proj__status" :class="`cpu-proj__status--${status}`">{{ statusLabel }}</span>
+      <span
+        v-if="status"
+        class="cpu-proj__status"
+        :class="`cpu-proj__status--${status}`"
+        >{{ statusLabel }}</span
+      >
       <span v-if="project.year" class="cpu-proj__year">{{ project.year }}</span>
     </div>
 
     <h3 class="cpu-proj__title">
-      <NuxtLink :to="project._path" class="cpu-proj__link">{{ project.title }}</NuxtLink>
+      <NuxtLink :to="project._path" class="cpu-proj__link">{{
+        project.title
+      }}</NuxtLink>
     </h3>
 
-    <p v-if="project.description" class="cpu-proj__desc">{{ project.description }}</p>
+    <p v-if="project.description" class="cpu-proj__desc">
+      {{ project.description }}
+    </p>
 
     <div v-if="tags.length" class="cpu-proj__tags">
       <span v-for="tag in tags" :key="tag" class="cpu-chip">{{ tag }}</span>
@@ -24,7 +33,7 @@
         class="cpu-proj__ext"
       >
         <Github theme="outline" :size="18" :stroke-width="3" />
-        <span class="cpu-proj__ext-label">{{ t('cpu.projects.repo') }}</span>
+        <span class="cpu-proj__ext-label">{{ t("cpu.projects.repo") }}</span>
         <span class="cpu-proj__ext-name">{{ project.repo }}</span>
       </a>
       <a
@@ -35,7 +44,7 @@
         class="cpu-proj__ext"
       >
         <LinkOut theme="outline" :size="16" :stroke-width="3" />
-        <span class="cpu-proj__ext-label">{{ t('cpu.projects.demo') }}</span>
+        <span class="cpu-proj__ext-label">{{ t("cpu.projects.demo") }}</span>
       </a>
     </div>
   </article>
@@ -47,30 +56,32 @@
  * NuxtLink (keeps the detail routes discoverable for the prerender crawler),
  * the repository / demo links are separate anchors — never nested.
  */
-import Github from '@icon-park/vue-next/es/icons/Github'
-import LinkOut from '@icon-park/vue-next/es/icons/LinkOut'
+import Github from "@icon-park/vue-next/es/icons/Github";
+import LinkOut from "@icon-park/vue-next/es/icons/LinkOut";
 
 interface Project {
-  title?: string
-  description?: string
-  status?: string
-  year?: number
-  tags?: string[]
-  repo?: string
-  demo?: string
-  _path?: string
+  title?: string;
+  description?: string;
+  status?: string;
+  year?: number;
+  tags?: string[];
+  repo?: string;
+  demo?: string;
+  _path?: string;
 }
 
-const props = defineProps<{ project: Project }>()
-const { t } = useI18n()
+const props = defineProps<{ project: Project }>();
+const { t } = useI18n();
 
-const status = computed(() => props.project.status || '')
+const status = computed(() => props.project.status || "");
 const statusLabel = computed(() => {
-  const key = `projects.status${status.value.charAt(0).toUpperCase()}${status.value.slice(1)}`
-  return status.value ? t(key) : ''
-})
-const tags = computed(() => (props.project.tags || []).slice(0, 4))
-const repoUrl = computed(() => `https://github.com/CompPsyUnion/${props.project.repo || ''}`)
+  const key = `projects.status${status.value.charAt(0).toUpperCase()}${status.value.slice(1)}`;
+  return status.value ? t(key) : "";
+});
+const tags = computed(() => (props.project.tags || []).slice(0, 4));
+const repoUrl = computed(
+  () => `https://github.com/CompPsyUnion/${props.project.repo || ""}`,
+);
 </script>
 
 <style scoped>
@@ -111,10 +122,22 @@ const repoUrl = computed(() => `https://github.com/CompPsyUnion/${props.project.
   text-transform: uppercase;
 }
 
-.cpu-proj__status--open { background: var(--status-open-bg); color: var(--status-open-text); }
-.cpu-proj__status--ongoing { background: var(--status-ongoing-bg); color: var(--status-ongoing-text); }
-.cpu-proj__status--completed { background: var(--status-completed-bg); color: var(--status-completed-text); }
-.cpu-proj__status--maintained { background: var(--status-maintained-bg); color: var(--status-maintained-text); }
+.cpu-proj__status--open {
+  background: var(--status-open-bg);
+  color: var(--status-open-text);
+}
+.cpu-proj__status--ongoing {
+  background: var(--status-ongoing-bg);
+  color: var(--status-ongoing-text);
+}
+.cpu-proj__status--completed {
+  background: var(--status-completed-bg);
+  color: var(--status-completed-text);
+}
+.cpu-proj__status--maintained {
+  background: var(--status-maintained-bg);
+  color: var(--status-maintained-text);
+}
 
 .cpu-proj__year {
   font: 400 0.75rem/1 var(--font-mono);
@@ -137,7 +160,7 @@ const repoUrl = computed(() => `https://github.com/CompPsyUnion/${props.project.
 }
 
 .cpu-proj__link::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -191,7 +214,9 @@ const repoUrl = computed(() => `https://github.com/CompPsyUnion/${props.project.
 
 .cpu-proj__ext :deep(svg) {
   color: var(--color-text-muted);
-  transition: transform 0.25s var(--cpu-ease-spring), color var(--transition-fast) var(--cpu-ease-out);
+  transition:
+    transform 0.25s var(--cpu-ease-spring),
+    color var(--transition-fast) var(--cpu-ease-out);
 }
 
 .cpu-proj__ext:hover :deep(svg) {

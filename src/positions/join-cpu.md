@@ -14,7 +14,7 @@ CPU recruits new members at the start of every autumn and spring semester. Most 
 - **Tech Group (技术部)** — runs the weekly tech-sharing sessions and the hands-on workshops, builds the tools behind our events, and maintains the association's open-source projects on GitHub.
 - **Publicity & Ideation Group (宣传策划部)** — handles publicity and event planning.
 
-### How to apply
+## How to apply
 
 - Send a short introduction to [computerpsychounion@nottingham.edu.cn](mailto:computerpsychounion@nottingham.edu.cn), or leave a message in the `宁诺CPU` WeChat Official Account.
 - Want a chat first? Join our [Discord server](https://discord.gg/5MtNmFRuVa).

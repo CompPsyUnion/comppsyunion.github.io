@@ -2,32 +2,52 @@
   <section id="about" class="cpu-section cpu-about">
     <div class="container cpu-about__grid">
       <div class="cpu-about__copy">
-        <SectionTitle :level="2" :overline="t('cpu.about.overline')" :title="t('cpu.about.title')" />
-        <p data-reveal>{{ t('cpu.about.p1') }}</p>
-        <p data-reveal :style="{ '--i': 1 }">{{ t('cpu.about.p2') }}</p>
+        <SectionTitle
+          :level="2"
+          :overline="t('cpu.about.overline')"
+          :title="t('cpu.about.title')"
+        />
+        <p data-reveal>{{ t("cpu.about.p1") }}</p>
+        <p data-reveal :style="{ '--i': 1 }">{{ t("cpu.about.p2") }}</p>
         <p class="cpu-about__affiliation" data-reveal :style="{ '--i': 2 }">
           <i class="cpu-marker" aria-hidden="true"></i>
           <span>
-            {{ t('cpu.about.affiliation') }}
-            <a :href="societiesUrl" target="_blank" rel="noopener">{{ t('cpu.about.affiliationLink') }} ↗</a>
+            {{ t("cpu.about.affiliation") }}
+            <a :href="societiesUrl" target="_blank" rel="noopener"
+              >{{ t("cpu.about.affiliationLink") }} ↗</a
+            >
           </span>
         </p>
       </div>
 
-      <aside class="cpu-about__structure" data-reveal :style="{ '--i': 1 }" :aria-label="t('cpu.about.structureTitle')">
+      <aside
+        class="cpu-about__structure"
+        data-reveal
+        :style="{ '--i': 1 }"
+        :aria-label="t('cpu.about.structureTitle')"
+      >
         <h3 class="cpu-about__structure-title">
-          <span class="cpu-tag"><i class="cpu-tag__sq" aria-hidden="true"></i>{{ t('cpu.about.structureTitle') }}</span>
+          <span class="cpu-tag"
+            ><i class="cpu-tag__sq" aria-hidden="true"></i
+            >{{ t("cpu.about.structureTitle") }}</span
+          >
         </h3>
         <ul class="cpu-about__bodies">
-          <li v-for="body in bodies" :key="body.nameKey" class="cpu-about__body">
-            <span class="cpu-tag cpu-about__body-name">{{ t(body.nameKey) }}</span>
+          <li
+            v-for="body in bodies"
+            :key="body.nameKey"
+            class="cpu-about__body"
+          >
+            <span class="cpu-tag cpu-about__body-name">{{
+              t(body.nameKey)
+            }}</span>
             <span class="cpu-about__body-alt">{{ t(body.altKey) }}</span>
             <span class="cpu-about__body-desc">{{ t(body.descKey) }}</span>
           </li>
         </ul>
         <p class="cpu-about__structure-note">
           <span aria-hidden="true">&lt;/&gt;</span>
-          {{ t('cpu.about.affiliationShort') }}
+          {{ t("cpu.about.affiliationShort") }}
         </p>
       </aside>
     </div>
@@ -39,20 +59,32 @@
  * About: copy on the left, the three bodies of the association on a black
  * card (black in both modes — a "poster" panel) on the right.
  */
-const { t } = useI18n()
-const activeLocale = useActiveLocale()
+const { t } = useI18n();
+const activeLocale = useActiveLocale();
 
 const bodies = [
-  { nameKey: 'members.ec', altKey: 'cpu.about.ecAlt', descKey: 'cpu.about.ecDesc' },
-  { nameKey: 'members.tech', altKey: 'cpu.about.techAlt', descKey: 'cpu.about.techDesc' },
-  { nameKey: 'members.publicity', altKey: 'cpu.about.publicityAlt', descKey: 'cpu.about.publicityDesc' },
-]
+  {
+    nameKey: "members.ec",
+    altKey: "cpu.about.ecAlt",
+    descKey: "cpu.about.ecDesc",
+  },
+  {
+    nameKey: "members.tech",
+    altKey: "cpu.about.techAlt",
+    descKey: "cpu.about.techDesc",
+  },
+  {
+    nameKey: "members.publicity",
+    altKey: "cpu.about.publicityAlt",
+    descKey: "cpu.about.publicityDesc",
+  },
+];
 
 const societiesUrl = computed(() =>
-  activeLocale.value === 'zh-CN'
-    ? 'https://www.nottingham.edu.cn/cn/department-of-campus-life/student-engagement/organisations-and-societies.aspx'
-    : 'https://www.nottingham.edu.cn/en/department-of-campus-life/student-engagement/organisations-and-societies.aspx',
-)
+  activeLocale.value === "zh-CN"
+    ? "https://www.nottingham.edu.cn/cn/department-of-campus-life/student-engagement/organisations-and-societies.aspx"
+    : "https://www.nottingham.edu.cn/en/department-of-campus-life/student-engagement/organisations-and-societies.aspx",
+);
 </script>
 
 <style scoped>

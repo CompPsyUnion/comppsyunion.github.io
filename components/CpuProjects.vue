@@ -8,14 +8,26 @@
         :description="t('cpu.projects.description')"
       />
       <div class="cpu-projects__grid">
-        <div v-for="(project, i) in projects" :key="project._path" data-reveal :style="{ '--i': i % 3 }">
+        <div
+          v-for="(project, i) in projects"
+          :key="project._path"
+          data-reveal
+          :style="{ '--i': i % 3 }"
+        >
           <CpuProjectCard :project="project" />
         </div>
       </div>
       <div class="cpu-projects__cta">
-        <NuxtLink to="/projects" class="btn btn-primary">{{ t('cpu.projects.ctaAll') }}</NuxtLink>
-        <a :href="CPU_ORG_URL" target="_blank" rel="noopener" class="btn btn-secondary">
-          {{ t('cpu.projects.ctaGithub') }}
+        <NuxtLink to="/projects" class="btn btn-primary">{{
+          t("cpu.projects.ctaAll")
+        }}</NuxtLink>
+        <a
+          :href="CPU_ORG_URL"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary"
+        >
+          {{ t("cpu.projects.ctaGithub") }}
         </a>
       </div>
     </div>
@@ -23,10 +35,10 @@
 </template>
 
 <script setup lang="ts">
-import { CPU_ORG_URL } from '~/composables/useCpuSocials'
+import { CPU_ORG_URL } from "~/composables/useCpuSocials";
 
-const { t } = useI18n()
-defineProps<{ projects: Array<Record<string, any>> }>()
+const { t } = useI18n();
+defineProps<{ projects: Array<Record<string, any>> }>();
 </script>
 
 <style scoped>

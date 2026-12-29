@@ -8,7 +8,12 @@
         :description="t('cpu.people.description')"
       />
       <div class="cpu-people__grid">
-        <div v-for="(member, i) in members" :key="member._path" data-reveal :style="{ '--i': i % 3 }">
+        <div
+          v-for="(member, i) in members"
+          :key="member._path"
+          data-reveal
+          :style="{ '--i': i % 3 }"
+        >
           <NuxtLink :to="member._path" class="cpu-people__tile">
             <img
               class="cpu-people__avatar"
@@ -17,11 +22,14 @@
               width="64"
               height="64"
               loading="lazy"
-              decoding="async" />
+              decoding="async"
+            />
 
             <span class="cpu-people__text">
               <span class="cpu-people__name">{{ member.name }}</span>
-              <span class="cpu-people__role">{{ member.role || member.title }}</span>
+              <span class="cpu-people__role">{{
+                member.role || member.title
+              }}</span>
             </span>
             <i class="cpu-marker cpu-people__marker" aria-hidden="true"></i>
           </NuxtLink>
@@ -30,13 +38,23 @@
              so the current Executive Committee (seven members) never leaves a
              lone card on the last row. -->
         <div data-reveal :style="{ '--i': members.length % 3 }">
-          <NuxtLink to="/members/ec" class="cpu-people__tile cpu-people__tile--cta">
+          <NuxtLink
+            to="/members/ec"
+            class="cpu-people__tile cpu-people__tile--cta"
+          >
             <span class="cpu-people__cta-mark" aria-hidden="true">
-              <ArrowRight theme="outline" :size="28" :stroke-width="3" fill="currentColor" />
+              <ArrowRight
+                theme="outline"
+                :size="28"
+                :stroke-width="3"
+                fill="currentColor"
+              />
             </span>
             <span class="cpu-people__text">
-              <span class="cpu-people__name">{{ t('cpu.people.cta') }}</span>
-              <span class="cpu-people__role">{{ t('cpu.people.ctaHint') }}</span>
+              <span class="cpu-people__name">{{ t("cpu.people.cta") }}</span>
+              <span class="cpu-people__role">{{
+                t("cpu.people.ctaHint")
+              }}</span>
             </span>
             <i class="cpu-marker cpu-people__marker" aria-hidden="true"></i>
           </NuxtLink>
@@ -52,15 +70,19 @@
  * profile. The page hands in the members to show — the current academic year's
  * Executive Committee — followed by a tile linking to the Members page.
  */
-import ArrowRight from '@icon-park/vue-next/es/icons/ArrowRight'
+import ArrowRight from "@icon-park/vue-next/es/icons/ArrowRight";
 
-const { t } = useI18n()
-const { withBase } = useBasePath()
+const { t } = useI18n();
+const { withBase } = useBasePath();
 
-defineProps<{ members: Array<Record<string, any>> }>()
+defineProps<{ members: Array<Record<string, any>> }>();
 
 const avatarSrc = (member: Record<string, any>) =>
-  withBase(member.image ? resolveContentImage(member.image, member._id) : '/images/avatar.svg')
+  withBase(
+    member.image
+      ? resolveContentImage(member.image, member._id)
+      : "/images/avatar.svg",
+  );
 </script>
 
 <style scoped>

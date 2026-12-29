@@ -15,6 +15,6 @@ home_order: 4
 
 CPU's Programmer's Day greeting, built as a single-page game. Two CAPTCHA-style "subscriber verification" questions — spell out what CPU stands for across 19 letter boxes, and give the number every programmer knows, 2¹⁰ — stand between you and a full-screen celebration of gold confetti, fireworks and terminal wishes, with your time and personal best kept in the browser.
 
-### Get started
+## Get started
 
 - [Play the game](https://comppsyunion.github.io/1024-best-wishes/), or read the [source](https://github.com/CompPsyUnion/1024-best-wishes).

@@ -10,12 +10,12 @@
 
     <div class="container cpu-hero__inner">
       <div class="cpu-hero__content">
-        <h1 id="cpu-hero-title" class="sr-only">{{ t('cpu.hero.h1') }}</h1>
+        <h1 id="cpu-hero-title" class="sr-only">{{ t("cpu.hero.h1") }}</h1>
 
         <span class="cpu-tag cpu-hero__tag">
           <i class="cpu-tag__sq" aria-hidden="true"></i>
           <span class="cpu-tag__glyph" aria-hidden="true">&lt;/&gt;</span>
-          {{ t('cpu.hero.tag') }}
+          {{ t("cpu.hero.tag") }}
         </span>
 
         <CpuMegaWord
@@ -30,28 +30,42 @@
 
         <p class="cpu-hero__slogan">
           <span class="cpu-hero__slogan-group">
-            <svg class="cpu-hero__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <svg
+              class="cpu-hero__chevron"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
               <path d="M15 4 L7 12 L15 20" />
             </svg>
-            <span>{{ t('cpu.hero.slogan1') }}</span>
+            <span>{{ t("cpu.hero.slogan1") }}</span>
           </span>
           <i class="cpu-hero__slot" aria-hidden="true"></i>
-          <span>{{ t('cpu.hero.slogan2') }}</span>
+          <span>{{ t("cpu.hero.slogan2") }}</span>
           <i class="cpu-hero__slot" aria-hidden="true"></i>
           <span class="cpu-hero__slogan-group">
-            <span>{{ t('cpu.hero.slogan3') }}</span>
-            <svg class="cpu-hero__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <span>{{ t("cpu.hero.slogan3") }}</span>
+            <svg
+              class="cpu-hero__chevron"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
               <path d="M9 4 L17 12 L9 20" />
             </svg>
           </span>
         </p>
 
-        <p class="cpu-hero__title">{{ t('cpu.hero.title') }}</p>
-        <p class="cpu-hero__desc">{{ t('cpu.hero.description') }}</p>
+        <p class="cpu-hero__title">{{ t("cpu.hero.title") }}</p>
+        <p class="cpu-hero__desc">{{ t("cpu.hero.description") }}</p>
 
         <div class="cpu-hero__actions">
-          <a href="#activities" class="btn btn-primary">{{ t('cpu.hero.ctaActivities') }}</a>
-          <NuxtLink to="/positions" class="btn btn-secondary">{{ t('cpu.hero.ctaJoin') }}</NuxtLink>
+          <a href="#activities" class="btn btn-primary">{{
+            t("cpu.hero.ctaActivities")
+          }}</a>
+          <NuxtLink to="/positions" class="btn btn-secondary">{{
+            t("cpu.hero.ctaJoin")
+          }}</NuxtLink>
         </div>
 
         <CpuSocials class="cpu-hero__hints" variant="dark" handle />
@@ -64,17 +78,21 @@
           width="260"
           height="260"
           alt="Computer Psycho Union logo"
-          decoding="async" />
+          decoding="async"
+        />
 
         <p class="cpu-hero__since">
-          <span class="cpu-hero__caret" aria-hidden="true"></span>{{ t('cpu.hero.since') }}
+          <span class="cpu-hero__caret" aria-hidden="true"></span
+          >{{ t("cpu.hero.since") }}
         </p>
       </div>
     </div>
 
     <a href="#about" class="cpu-hero__scroll">
-      {{ t('cpu.hero.scroll') }}
-      <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 3 L10 6 L2 9 Z" /></svg>
+      {{ t("cpu.hero.scroll") }}
+      <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <path d="M2 3 L10 6 L2 9 Z" />
+      </svg>
     </a>
   </section>
 </template>
@@ -84,8 +102,8 @@
  * Hero — black in BOTH colour modes (it reads the mode-independent --cpu-*
  * tokens), so the hero scopes its own button colours.
  */
-const { t } = useI18n()
-const { withBase } = useBasePath()
+const { t } = useI18n();
+const { withBase } = useBasePath();
 </script>
 
 <style scoped>
@@ -330,8 +348,13 @@ const { withBase } = useBasePath()
 }
 
 @keyframes cpuNudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
 }
 
 @media (max-width: 1024px) {

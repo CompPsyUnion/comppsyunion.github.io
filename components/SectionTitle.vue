@@ -4,7 +4,8 @@
       <i class="section-title__sq" aria-hidden="true"></i>{{ overline }}
     </span>
     <component :is="headingTag" class="section-title__title">
-      {{ title }}<span class="section-title__glyph" aria-hidden="true">&lt;/&gt;</span>
+      {{ title
+      }}<span class="section-title__glyph" aria-hidden="true">&lt;/&gt;</span>
     </component>
     <p v-if="description" class="section-title__description">
       {{ description }}
@@ -26,19 +27,19 @@
  * `level="2"` because its `<h1>` is the (visually hidden) hero title.
  */
 interface Props {
-  title: string
-  overline?: string
-  description?: string
-  align?: 'left' | 'center'
-  level?: 1 | 2
+  title: string;
+  overline?: string;
+  description?: string;
+  align?: "left" | "center";
+  level?: 1 | 2;
 }
 
 const props = withDefaults(defineProps<Props>(), {
-  align: 'left',
+  align: "left",
   level: 1,
-})
+});
 
-const headingTag = computed(() => (props.level === 2 ? 'h2' : 'h1'))
+const headingTag = computed(() => (props.level === 2 ? "h2" : "h1"));
 </script>
 
 <style scoped>
@@ -83,7 +84,7 @@ const headingTag = computed(() => (props.level === 2 ? 'h2' : 'h1'))
 }
 
 /* CJK titles may break before the </> glyph and orphan it on a line of its own */
-:global(html[lang='zh-CN']) .section-title__title {
+:global(html[lang="zh-CN"]) .section-title__title {
   text-wrap: balance;
 }
 
@@ -96,7 +97,7 @@ const headingTag = computed(() => (props.level === 2 ? 'h2' : 'h1'))
   text-shadow: 2px 2px 0 var(--cpu-ink); /* keeps the yellow glyph legible on white */
 }
 
-html[data-color-mode='dark'] .section-title__glyph {
+html[data-color-mode="dark"] .section-title__glyph {
   text-shadow: none;
 }
 

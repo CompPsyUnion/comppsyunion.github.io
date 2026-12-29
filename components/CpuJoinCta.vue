@@ -3,7 +3,8 @@
     <div class="container cpu-join__grid">
       <div class="cpu-join__main">
         <span class="cpu-join__overline">
-          <i class="cpu-join__sq" aria-hidden="true"></i>{{ t('cpu.join.overline') }}
+          <i class="cpu-join__sq" aria-hidden="true"></i
+          >{{ t("cpu.join.overline") }}
         </span>
 
         <CpuMegaWord
@@ -15,22 +16,34 @@
           bg="var(--cpu-yellow)"
         />
 
-        <h2 class="cpu-join__title">{{ t('cpu.join.title') }}</h2>
-        <p class="cpu-join__p">{{ t('cpu.join.p1') }}</p>
-        <p class="cpu-join__p cpu-join__p--muted">{{ t('cpu.join.p2') }}</p>
+        <h2 class="cpu-join__title">{{ t("cpu.join.title") }}</h2>
+        <p class="cpu-join__p">{{ t("cpu.join.p1") }}</p>
+        <p class="cpu-join__p cpu-join__p--muted">{{ t("cpu.join.p2") }}</p>
 
         <div class="cpu-join__actions">
-          <a :href="`mailto:${CPU_EMAIL}`" class="cpu-btn cpu-btn--ink">{{ t('cpu.join.ctaEmail') }}</a>
-          <a :href="CPU_DISCORD_URL" target="_blank" rel="noopener" class="cpu-btn cpu-btn--ink">
-            {{ t('cpu.join.ctaDiscord') }}
+          <a :href="`mailto:${CPU_EMAIL}`" class="cpu-btn cpu-btn--ink">{{
+            t("cpu.join.ctaEmail")
+          }}</a>
+          <a
+            :href="CPU_DISCORD_URL"
+            target="_blank"
+            rel="noopener"
+            class="cpu-btn cpu-btn--ink"
+          >
+            {{ t("cpu.join.ctaDiscord") }}
           </a>
-          <NuxtLink to="/positions" class="cpu-btn cpu-btn--outline-ink">{{ t('cpu.join.ctaHow') }}</NuxtLink>
+          <NuxtLink to="/positions" class="cpu-btn cpu-btn--outline-ink">{{
+            t("cpu.join.ctaHow")
+          }}</NuxtLink>
         </div>
       </div>
 
       <aside class="cpu-join__side">
-        <h3 class="cpu-join__side-title">{{ t('cpu.join.findUs') }}</h3>
-        <CpuSocials variant="ink" :ids="['github', 'wechat', 'discord', 'blog', 'email']" />
+        <h3 class="cpu-join__side-title">{{ t("cpu.join.findUs") }}</h3>
+        <CpuSocials
+          variant="ink"
+          :ids="['github', 'wechat', 'discord', 'blog', 'email']"
+        />
       </aside>
     </div>
   </section>
@@ -38,9 +51,9 @@
 
 <script setup lang="ts">
 /** Yellow block — the Marp "yellow divider" page. Identical in both colour modes. */
-import { CPU_DISCORD_URL, CPU_EMAIL } from '~/composables/useCpuSocials'
+import { CPU_DISCORD_URL, CPU_EMAIL } from "~/composables/useCpuSocials";
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <style scoped>

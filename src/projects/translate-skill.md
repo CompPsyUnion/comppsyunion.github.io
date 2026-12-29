@@ -12,6 +12,6 @@ home_order: 6
 
 An agent-skill specification for translating technical documentation between Chinese and English in both directions. It keeps code, links and Markdown layout intact, reviews its own output paragraph by paragraph with a quality score, and ships the glossaries this site's bilingual copy leans on — UNNC, computer science, CPU and AIM terminology with their official renderings.
 
-### Get started
+## Get started
 
 - Install it with `npx skills add CompPsyUnion/translate-skill`, or read the specification on [GitHub](https://github.com/CompPsyUnion/translate-skill).

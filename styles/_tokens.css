@@ -9,27 +9,34 @@
  * Noto Sans SC is not downloaded (multi-MB CJK face): the display stack
  * falls through to a locally installed Noto Sans SC, else PingFang SC. */
 @font-face {
-  font-family: 'Archivo Black';
+  font-family: "Archivo Black";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/archivo-black-latin-400-normal.woff2') format('woff2');
+  src: url("/fonts/archivo-black-latin-400-normal.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 100 800;
   font-display: swap;
-  src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  src: url("/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
 }
 
 :root {
   /* Typography — Latin display: Archivo Black (single weight, 400);
    * CJK falls through to Noto Sans SC / PingFang SC heavy. Body: system sans. */
-  --font-display: 'Archivo Black', 'Arial Black', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'HarmonyOS Sans SC', 'MiSans', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-display:
+    "Archivo Black", "Arial Black", "Noto Sans SC", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-body:
+    system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "HarmonyOS Sans SC", "MiSans",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
 
   /* Spacing — unchanged from the template */
   --spacing-xs: 0.25rem;

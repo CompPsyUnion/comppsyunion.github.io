@@ -4,11 +4,11 @@
       <!-- Logo: the glasses-and-hair mark cropped out of the official square PNG -->
       <NuxtLink to="/" class="header__logo">
         <span class="header__logo-tile" aria-hidden="true">
-          <img :src="logoSrc" alt="" class="header__logo-img">
+          <img :src="logoSrc" alt="" class="header__logo-img" />
         </span>
         <div class="header__logo-text">
-          <span class="header__logo-main">{{ t('nav.brand') }}</span>
-          <span class="header__logo-sub">{{ t('nav.university') }}</span>
+          <span class="header__logo-main">{{ t("nav.brand") }}</span>
+          <span class="header__logo-sub">{{ t("nav.university") }}</span>
         </div>
       </NuxtLink>
 
@@ -37,7 +37,10 @@
         :aria-label="t('nav.toggleMenu')"
         :aria-expanded="mobileMenuOpen"
       >
-        <span class="header__hamburger" :class="{ 'header__hamburger--open': mobileMenuOpen }">
+        <span
+          class="header__hamburger"
+          :class="{ 'header__hamburger--open': mobileMenuOpen }"
+        >
           <span></span>
           <span></span>
           <span></span>
@@ -47,7 +50,11 @@
 
     <!-- Mobile Navigation -->
     <Transition name="mobile-menu">
-      <nav class="header__mobile-nav" v-if="mobileMenuOpen" :aria-label="t('nav.mobile')">
+      <nav
+        class="header__mobile-nav"
+        v-if="mobileMenuOpen"
+        :aria-label="t('nav.mobile')"
+      >
         <NuxtLink
           v-for="item in navigation"
           :key="item.to"
@@ -74,50 +81,51 @@
  * official PNG), mono uppercase links, a yellow square as the active marker
  * and a 2px yellow rule once the page is scrolled.
  */
-const route = useRoute()
-const appConfig = useAppConfig()
-const { t } = useI18n()
+const route = useRoute();
+const appConfig = useAppConfig();
+const { t } = useI18n();
 
 const logoSrc = computed(() => {
-  const basePath = (useRuntimeConfig().app as { baseURL?: string }).baseURL || '/'
-  const base = basePath.endsWith('/') ? basePath : basePath + '/'
-  const src = appConfig.markuxt?.logo?.src || '/images/logo.png'
-  return base + src.replace(/^\//, '')
-})
+  const basePath =
+    (useRuntimeConfig().app as { baseURL?: string }).baseURL || "/";
+  const base = basePath.endsWith("/") ? basePath : basePath + "/";
+  const src = appConfig.markuxt?.logo?.src || "/images/logo.png";
+  return base + src.replace(/^\//, "");
+});
 
 const navigation = computed(() =>
-  (appConfig.markuxt?.navigation || []).map(item => ({
+  (appConfig.markuxt?.navigation || []).map((item) => ({
     to: item.to,
-    label: t(item.labelKey)
-  }))
-)
+    label: t(item.labelKey),
+  })),
+);
 
-const scrolled = ref(false)
-const mobileMenuOpen = ref(false)
+const scrolled = ref(false);
+const mobileMenuOpen = ref(false);
 
 const isActive = (path: string) => {
-  if (path === '/') {
-    return route.path === '/'
+  if (path === "/") {
+    return route.path === "/";
   }
-  return route.path.startsWith(path)
-}
+  return route.path.startsWith(path);
+};
 
 const handleScroll = () => {
-  scrolled.value = window.scrollY > 20
-}
+  scrolled.value = window.scrollY > 20;
+};
 
 const toggleMobileMenu = () => {
-  mobileMenuOpen.value = !mobileMenuOpen.value
-}
+  mobileMenuOpen.value = !mobileMenuOpen.value;
+};
 
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll, { passive: true })
-  handleScroll()
-})
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  handleScroll();
+});
 
 onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
+  window.removeEventListener("scroll", handleScroll);
+});
 </script>
 
 <style scoped>
@@ -242,7 +250,7 @@ onUnmounted(() => {
 }
 
 .header__link--active::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 4px;
   left: 4px;

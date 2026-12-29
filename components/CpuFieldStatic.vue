@@ -8,7 +8,13 @@
     aria-hidden="true"
     focusable="false"
   >
-    <g fill="none" stroke="#f7d447" stroke-linecap="square" stroke-linejoin="miter" stroke-width="5">
+    <g
+      fill="none"
+      stroke="#f7d447"
+      stroke-linecap="square"
+      stroke-linejoin="miter"
+      stroke-width="5"
+    >
       <path d="M1180 150 l-52 -40 l52 -40" opacity="0.32" />
       <path d="M1290 560 l52 -40 l-52 -40" opacity="0.26" />
       <path d="M980 690 l-44 -34 l44 -34" opacity="0.2" />

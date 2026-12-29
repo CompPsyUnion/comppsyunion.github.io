@@ -13,7 +13,7 @@ CPU 在每个秋季学期和春季学期初统一招募新成员。我们的工�
 - **技术部（Tech Group）**——负责周常技术分享会与实战工作坊，开发活动背后的工具，并维护协会在 GitHub 上的开源项目。
 - **宣传策划部（Publicity & Ideation Group）**——负责宣传与活动策划。
 
-### 申请方式
+## 申请方式
 
 - 把简短的自我介绍发到 [computerpsychounion@nottingham.edu.cn](mailto:computerpsychounion@nottingham.edu.cn)，或在「宁诺CPU」微信公众号后台留言。
 - 想先聊聊？欢迎加入我们的 [Discord 服务器](https://discord.gg/5MtNmFRuVa)。

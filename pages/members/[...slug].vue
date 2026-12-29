@@ -12,8 +12,14 @@
     <div class="container profile-page__container">
       <!-- Back button -->
       <NuxtLink to="/members" class="member-profile__back">
-        <ArrowLeft class="icon-inline" theme="outline" :size="16" fill="currentColor" :stroke-width="2" />
-        {{ t('members.backTo') }}
+        <ArrowLeft
+          class="icon-inline"
+          theme="outline"
+          :size="16"
+          fill="currentColor"
+          :stroke-width="2"
+        />
+        {{ t("members.backTo") }}
       </NuxtLink>
 
       <!-- Profile Header -->
@@ -28,33 +34,75 @@
               mode="fluid"
             />
             <div class="profile-header__actions">
-              <a v-if="member.email" :href="`mailto:${member.email}`" class="profile-header__action" :aria-label="t('members.email')">                <Mail class="icon-inline" theme="outline" :size="18" fill="currentColor" :stroke-width="3" />
+              <a
+                v-if="member.email"
+                :href="`mailto:${member.email}`"
+                class="profile-header__action"
+                :aria-label="t('members.email')"
+              >
+                <Mail
+                  class="icon-inline"
+                  theme="outline"
+                  :size="18"
+                  fill="currentColor"
+                  :stroke-width="3"
+                />
               </a>
-              <a v-if="member.scholar" :href="member.scholar" target="_blank" rel="noopener" class="profile-header__action" :aria-label="t('members.googleScholar')">
-                <Google class="icon-inline" theme="outline" :size="18" fill="currentColor" :stroke-width="2.5" />
+              <a
+                v-if="member.scholar"
+                :href="member.scholar"
+                target="_blank"
+                rel="noopener"
+                class="profile-header__action"
+                :aria-label="t('members.googleScholar')"
+              >
+                <Google
+                  class="icon-inline"
+                  theme="outline"
+                  :size="18"
+                  fill="currentColor"
+                  :stroke-width="2.5"
+                />
               </a>
             </div>
           </div>
         </div>
 
         <div class="profile-header__info">
-          <span class="profile-header__badge">{{ categoryName(member.category) }}</span>
+          <span class="profile-header__badge">{{
+            categoryName(member.category)
+          }}</span>
           <h1 class="profile-header__name">{{ member.name }}</h1>
-          <p v-if="profileRole" class="profile-header__title">{{ profileRole }}</p>
+          <p v-if="profileRole" class="profile-header__title">
+            {{ profileRole }}
+          </p>
         </div>
       </div>
 
       <!-- Content Sections -->
       <div class="profile-content">
         <!-- Research Interests -->
-        <div v-if="member.interests && member.interests.length" class="profile-section animate-fade-in-up delay-200">
+        <div
+          v-if="member.interests && member.interests.length"
+          class="profile-section animate-fade-in-up delay-200"
+        >
           <div class="profile-section__header">
-            <Search class="icon-inline" theme="outline" :size="22" fill="currentColor" :stroke-width="2.8" />
-            <h2>{{ t('members.researchFocus') }}</h2>
+            <Search
+              class="icon-inline"
+              theme="outline"
+              :size="22"
+              fill="currentColor"
+              :stroke-width="2.8"
+            />
+            <h2>{{ t("members.researchFocus") }}</h2>
           </div>
           <div class="profile-section__body">
             <div class="interest-tags">
-              <span v-for="interest in member.interests" :key="interest" class="interest-tag">
+              <span
+                v-for="interest in member.interests"
+                :key="interest"
+                class="interest-tag"
+              >
                 {{ interest }}
               </span>
             </div>
@@ -64,10 +112,19 @@
         <!-- About/Bio with Markdown Content — only render when the body actually
              has content; an empty .md still parses to a { children: [] } AST, which
              would otherwise make <ContentRenderer> dump its props as JSON. -->
-        <div v-if="member.body?.children?.length" class="profile-section animate-fade-in-up delay-300">
+        <div
+          v-if="member.body?.children?.length"
+          class="profile-section animate-fade-in-up delay-300"
+        >
           <div class="profile-section__header">
-            <FileStaff class="icon-inline" theme="outline" :size="22" fill="currentColor" :stroke-width="2.8" />
-            <h2>{{ t('members.about') }}</h2>
+            <FileStaff
+              class="icon-inline"
+              theme="outline"
+              :size="22"
+              fill="currentColor"
+              :stroke-width="2.8"
+            />
+            <h2>{{ t("members.about") }}</h2>
           </div>
           <div class="profile-section__body profile-section__body--content">
             <ContentRenderer :value="member" />
@@ -75,10 +132,19 @@
         </div>
 
         <!-- Publications -->
-        <div v-if="memberPublications.length > 0" class="profile-section animate-fade-in-up delay-400">
+        <div
+          v-if="memberPublications.length > 0"
+          class="profile-section animate-fade-in-up delay-400"
+        >
           <div class="profile-section__header">
-            <FileText class="icon-inline" theme="outline" :size="22" fill="currentColor" :stroke-width="2.8" />
-            <h2>{{ t('members.publications') }}</h2>
+            <FileText
+              class="icon-inline"
+              theme="outline"
+              :size="22"
+              fill="currentColor"
+              :stroke-width="2.8"
+            />
+            <h2>{{ t("members.publications") }}</h2>
           </div>
           <div class="profile-section__body">
             <div class="publications-grid">
@@ -90,13 +156,21 @@
               >
                 <div class="publication-card__content">
                   <h4 class="publication-card__title">{{ pub.title }}</h4>
-                  <p class="publication-card__authors">{{ formatAuthors(pub.authors) }}</p>
+                  <p class="publication-card__authors">
+                    {{ formatAuthors(pub.authors) }}
+                  </p>
                   <div class="publication-card__meta">
                     <span class="publication-card__venue">{{ pub.venue }}</span>
                     <span class="publication-card__year">{{ pub.year }}</span>
                   </div>
                 </div>
-                <ArrowRight class="publication-card__arrow" theme="outline" :size="16" fill="currentColor" :stroke-width="2" />
+                <ArrowRight
+                  class="publication-card__arrow"
+                  theme="outline"
+                  :size="16"
+                  fill="currentColor"
+                  :stroke-width="2"
+                />
               </NuxtLink>
             </div>
           </div>
@@ -109,10 +183,18 @@
   <div v-else class="not-found-page">
     <div class="container">
       <div class="not-found">
-        <Help class="icon-inline" theme="outline" :size="80" fill="var(--color-accent)" :stroke-width="3" />
-        <h1>{{ t('members.notFound') }}</h1>
-        <p>{{ t('members.notFoundDesc') }}</p>
-        <NuxtLink to="/members" class="btn btn-primary">{{ t('members.browseAll') }}</NuxtLink>
+        <Help
+          class="icon-inline"
+          theme="outline"
+          :size="80"
+          fill="var(--color-accent)"
+          :stroke-width="3"
+        />
+        <h1>{{ t("members.notFound") }}</h1>
+        <p>{{ t("members.notFoundDesc") }}</p>
+        <NuxtLink to="/members" class="btn btn-primary">{{
+          t("members.browseAll")
+        }}</NuxtLink>
       </div>
     </div>
   </div>
@@ -127,54 +209,64 @@
  * hides the line when it would only repeat the name. Everything else — the
  * fetch, the ORCID/publication cross-links, the 404 — is the layer's.
  */
-import ArrowLeft from '@icon-park/vue-next/es/icons/ArrowLeft'
-import Mail from '@icon-park/vue-next/es/icons/Mail'
-import Google from '@icon-park/vue-next/es/icons/Google'
-import Search from '@icon-park/vue-next/es/icons/Search'
-import FileStaff from '@icon-park/vue-next/es/icons/FileStaff'
-import FileText from '@icon-park/vue-next/es/icons/FileText'
-import ArrowRight from '@icon-park/vue-next/es/icons/ArrowRight'
-import Help from '@icon-park/vue-next/es/icons/Help'
+import ArrowLeft from "@icon-park/vue-next/es/icons/ArrowLeft";
+import Mail from "@icon-park/vue-next/es/icons/Mail";
+import Google from "@icon-park/vue-next/es/icons/Google";
+import Search from "@icon-park/vue-next/es/icons/Search";
+import FileStaff from "@icon-park/vue-next/es/icons/FileStaff";
+import FileText from "@icon-park/vue-next/es/icons/FileText";
+import ArrowRight from "@icon-park/vue-next/es/icons/ArrowRight";
+import Help from "@icon-park/vue-next/es/icons/Help";
 
-const { t } = useI18n()
-const { $i18n } = useNuxtApp()
-const defaultLocale = useDefaultLocale()
-const locale = computed(() => (route.query.lang as string) || ($i18n as any)?.locale?.value || 'en')
-const { categoryName } = useMemberCategories()
-const route = useRoute()
-const config = useRuntimeConfig()
+const { t } = useI18n();
+const { $i18n } = useNuxtApp();
+const defaultLocale = useDefaultLocale();
+const locale = computed(
+  () => (route.query.lang as string) || ($i18n as any)?.locale?.value || "en",
+);
+const { categoryName } = useMemberCategories();
+const route = useRoute();
+const config = useRuntimeConfig();
 
 // Get member by file path
 // For catch-all route [...slug], params.slug is an array like ['ec', 'robert-he']
 const slug = computed(() => {
-  const slugParam = route.params.slug
-  return Array.isArray(slugParam) ? slugParam.join('/') : slugParam
-})
+  const slugParam = route.params.slug;
+  return Array.isArray(slugParam) ? slugParam.join("/") : slugParam;
+});
 
-const { data: memberData } = await useAsyncData(`member-${slug.value}-${locale.value}`, async () => {
-  try {
-    const fullPath = `/members/${slug.value}`
-    return await findOneContentDoc(fullPath, locale.value, defaultLocale)
-  } catch (e) {
-    console.error('Error fetching member:', e)
-    return null
-  }
-}, {
-  watch: [slug, locale]
-})
+const { data: memberData } = await useAsyncData(
+  `member-${slug.value}-${locale.value}`,
+  async () => {
+    try {
+      const fullPath = `/members/${slug.value}`;
+      return await findOneContentDoc(fullPath, locale.value, defaultLocale);
+    } catch (e) {
+      console.error("Error fetching member:", e);
+      return null;
+    }
+  },
+  {
+    watch: [slug, locale],
+  },
+);
 
-const member = computed(() => memberData.value)
+const member = computed(() => memberData.value);
 
 // Role line under the name: the dated role when the profile declares one,
 // else `title` — unless either just repeats the name (auto-filled title).
 const profileRole = computed(() => {
-  const m = member.value as { name?: string; role?: string; title?: string } | null
-  const line = m?.role || m?.title || ''
-  return line && line !== m?.name ? line : ''
-})
+  const m = member.value as {
+    name?: string;
+    role?: string;
+    title?: string;
+  } | null;
+  const line = m?.role || m?.title || "";
+  return line && line !== m?.name ? line : "";
+});
 
 // This member's ORCID, normalized to a bare ID (empty when they have none).
-const memberOrcid = computed(() => normalizeOrcid(member.value?.orcid))
+const memberOrcid = computed(() => normalizeOrcid(member.value?.orcid));
 
 // Fetch ONLY this member's publications — those whose `authors_orcid` array
 // contains their ORCID — instead of the whole catalog. Filtering at query
@@ -185,64 +277,73 @@ const memberOrcid = computed(() => normalizeOrcid(member.value?.orcid))
 const { data: memberPubs } = await useAsyncData(
   `member-publications-${slug.value}`,
   async () => {
-    const orcid = memberOrcid.value
-    if (!orcid) return []
+    const orcid = memberOrcid.value;
+    if (!orcid) return [];
     try {
-      return await queryContent('/publications')
+      return await queryContent("/publications")
         .where({ _hidden: { $ne: true } })
-        .where({ _extension: 'md' })
+        .where({ _extension: "md" })
         .where({ authors_orcid: { $contains: orcid } })
-        .only(['title', 'authors', 'venue', 'year', 'doi', '_path', '_id'])
-        .find()
+        .only(["title", "authors", "venue", "year", "doi", "_path", "_id"])
+        .find();
     } catch (e) {
-      console.error('Error fetching member publications:', e)
-      return []
+      console.error("Error fetching member publications:", e);
+      return [];
     }
   },
   { watch: [memberOrcid] },
-)
+);
 
 // Sort by year descending (numeric — the content-DB sort is lexicographic).
 const memberPublications = computed(() =>
   [...(memberPubs.value || [])].sort(
     (a, b) => (Number(b.year) || 0) - (Number(a.year) || 0),
   ),
-)
+);
 
 // Format authors list for display
 const formatAuthors = (authors: string[] | undefined) => {
-  if (!Array.isArray(authors) || authors.length === 0) return ''
-  if (authors.length <= 2) return authors.join(' & ')
-  return `${authors[0]} et al.`
-}
+  if (!Array.isArray(authors) || authors.length === 0) return "";
+  if (authors.length <= 2) return authors.join(" & ");
+  return `${authors[0]} et al.`;
+};
 
 // Provide content ID for ProseImg/ProseVideo to resolve relative asset paths
-provide('contentId', computed(() => member.value?._id || ''))
+provide(
+  "contentId",
+  computed(() => member.value?._id || ""),
+);
 
 const memberImage = computed(() => {
-  const resolved = resolveContentImage(member.value?.image, member.value?._id)
-  if (!resolved) return ''
-  const basePath = (config.app as { baseURL?: string }).baseURL || ''
-  if (!basePath || basePath === '/') return resolved
+  const resolved = resolveContentImage(member.value?.image, member.value?._id);
+  if (!resolved) return "";
+  const basePath = (config.app as { baseURL?: string }).baseURL || "";
+  if (!basePath || basePath === "/") return resolved;
   // Pass absolute/data URLs through; otherwise strip the base's trailing slash
   // so base + '/_markuxt/...' doesn't produce '//_markuxt/...'.
-  if (/^(https?:)?\/\//.test(resolved) || resolved.startsWith('data:')) return resolved
-  return basePath.replace(/\/+$/, '') + resolved
-})
+  if (/^(https?:)?\/\//.test(resolved) || resolved.startsWith("data:"))
+    return resolved;
+  return basePath.replace(/\/+$/, "") + resolved;
+});
 
 useHead({
-  title: computed(() => member.value ? `${member.value.name} - ${t('site.shortName')}` : 'Member Not Found'),
+  title: computed(() =>
+    member.value
+      ? `${member.value.name} - ${t("site.shortName")}`
+      : "Member Not Found",
+  ),
   meta: computed(() => {
-    const description = member.value?.body || member.value?.content
-      ? (typeof (member.value.body || member.value.content) === 'string'
-          ? (member.value.body || member.value.content).substring(0, 160).replace(/<[^>]*>/g, '')
-          : `${t('site.shortName')} member`)
-      : `${t('site.shortName')} member page`
-    return [
-      { name: 'description', content: description }
-    ]
-  })
-})
+    const description =
+      member.value?.body || member.value?.content
+        ? typeof (member.value.body || member.value.content) === "string"
+          ? (member.value.body || member.value.content)
+              .substring(0, 160)
+              .replace(/<[^>]*>/g, "")
+          : `${t("site.shortName")} member`
+        : `${t("site.shortName")} member page`;
+    return [{ name: "description", content: description }];
+  }),
+});
 </script>
 
 <style scoped>
@@ -260,7 +361,11 @@ useHead({
 .member-profile__bg {
   position: fixed;
   inset: 0;
-  background: linear-gradient(180deg, var(--color-bg-alt) 0%, var(--color-bg) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--color-bg-alt) 0%,
+    var(--color-bg) 100%
+  );
   z-index: -2;
   pointer-events: none;
 }
@@ -289,7 +394,11 @@ useHead({
   height: 200px;
   top: 10%;
   right: 8%;
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-secondary) 100%
+  );
   opacity: 0.12;
   animation-delay: 0s;
 }
@@ -305,7 +414,8 @@ useHead({
 }
 
 @keyframes float {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0) rotate(0deg);
   }
   50% {
@@ -389,7 +499,11 @@ useHead({
 }
 
 .profile-header__action:hover {
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-secondary) 100%
+  );
   color: var(--color-on-accent);
   transform: scale(1.1);
   box-shadow: var(--shadow-lg);
@@ -410,7 +524,11 @@ useHead({
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-on-accent);
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-secondary) 100%
+  );
   border-radius: var(--radius-sm);
   box-shadow: var(--accent-shadow-soft);
 }
@@ -458,7 +576,11 @@ useHead({
   align-items: center;
   gap: var(--spacing-sm);
   padding: var(--spacing-lg) var(--spacing-xl);
-  background: linear-gradient(135deg, var(--surface-brand) 0%, var(--surface-brand-strong) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--surface-brand) 0%,
+    var(--surface-brand-strong) 100%
+  );
   border-bottom: 1px solid var(--color-border);
   color: var(--color-on-brand);
 }
@@ -638,7 +760,7 @@ useHead({
 }
 
 .profile-section__body--content :deep(li::before) {
-  content: '•';
+  content: "•";
   position: absolute;
   left: 0;
   color: var(--color-accent);
@@ -691,7 +813,11 @@ useHead({
   font-size: 3rem;
   font-weight: 800;
   color: var(--color-accent);
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-secondary) 100%
+  );
   border-radius: var(--radius-xl);
 }
 

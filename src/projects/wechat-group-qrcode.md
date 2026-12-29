@@ -9,6 +9,6 @@ repo: wechat-group-qrcode
 
 A small Vue app for the start of the academic year: the QR code of a fresher WeChat group is revealed only after the visitor's admission has been verified, which keeps essay-writing agents out of the group. It is one of the campus-life utilities CPU maintains for new students.
 
-### Get started
+## Get started
 
 - Browse the [source](https://github.com/CompPsyUnion/wechat-group-qrcode).

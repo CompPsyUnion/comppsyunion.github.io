@@ -12,13 +12,13 @@ content, configuration, assets and the site-specific overrides.
 
 ## What is on the site
 
-| Route                                            | Section      | Content                                                                 |
-| ------------------------------------------------ | ------------ | ----------------------------------------------------------------------- |
-| `/`                                              | Home         | Custom home page (hero, numbers, about, activities, projects, people)   |
-| `/members`, `/members/<group>/<person>`          | Members      | Public profiles only — the Executive Committee by academic year, then the Tech Group's speakers and contributors |
-| `/projects`, `/projects/<slug>`                  | Projects     | The public repositories of the association, with live demos where they exist |
-| `/news`, `/news/<slug>`                          | News         | Dated posts about sessions, the hackathon, festival booths, competitions |
-| `/positions`, `/positions/join-cpu`              | Join us      | Recruitment: who we look for and how to apply                           |
+| Route                                   | Section  | Content                                                                                                          |
+| --------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| `/`                                     | Home     | Custom home page (hero, numbers, about, activities, projects, people)                                            |
+| `/members`, `/members/<group>/<person>` | Members  | Public profiles only — the Executive Committee by academic year, then the Tech Group's speakers and contributors |
+| `/projects`, `/projects/<slug>`         | Projects | The public repositories of the association, with live demos where they exist                                     |
+| `/news`, `/news/<slug>`                 | News     | Dated posts about sessions, the hackathon, festival booths, competitions                                         |
+| `/positions`, `/positions/join-cpu`     | Join us  | Recruitment: who we look for and how to apply                                                                    |
 
 Every page is available in English and 简体中文 (switch in the header; the choice is kept in a
 cookie). Publications are not part of this site: the layer's `/publications` routes are
@@ -115,7 +115,7 @@ variant (Chinese name, role, interests and biography; everything else is inherit
   role strings, identical for everyone in the group — `President, AY2026/27` and
   `Executive Committee, AY2026/27` (`主席（2026/27 学年）` / `主席团成员（2026/27 学年）`).
 - `tech/` — the **Tech Group (技术部)**: weekly-session speakers (`Speaker, AY2026/27 weekly
-  session`), contributors (`Contributor, AY2026/27`) and other public members (`Member`).
+session`), contributors (`Contributor, AY2026/27`) and other public members (`Member`).
 - The **Publicity & Ideation Group (宣传策划部)** has no member category — none of its members
   is publicly listed. It still appears in the home page's "How we are organised" card.
 
@@ -178,7 +178,7 @@ Both workflows run `pnpm run generate` and upload `.output/public`.
 
 - **GitHub Pages** — `.github/workflows/deploy.yml` on every push to `main`. The base URL is
   computed from the repository name (`/` for `*.github.io` repos, `/<repo>/` otherwise); the
-  repository's Pages source must be set to *GitHub Actions*.
+  repository's Pages source must be set to _GitHub Actions_.
 - **EdgeOne Pages** — `.github/workflows/edgeone.yml` uploads the same output as a direct
   upload (`main` → production, other branches → preview). It runs manually from the Actions
   tab; it needs the `EDGEONE_API_TOKEN` secret and takes the project name from the

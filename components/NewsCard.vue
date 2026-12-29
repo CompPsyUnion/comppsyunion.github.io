@@ -10,7 +10,11 @@
       {{ news.description }}
     </p>
     <div class="news-card__tags" v-if="news.tags && news.tags.length">
-      <span v-for="tag in news.tags.slice(0, 3)" :key="tag" class="news-card__tag">
+      <span
+        v-for="tag in news.tags.slice(0, 3)"
+        :key="tag"
+        class="news-card__tag"
+      >
         {{ tag }}
       </span>
     </div>
@@ -25,34 +29,37 @@
  * lags client-side switches on static hosting — see useActiveLocale).
  */
 interface NewsItem {
-  title?: string
-  date?: string
-  description?: string
-  tags?: string[]
-  _path?: string
-  key?: string
+  title?: string;
+  date?: string;
+  description?: string;
+  tags?: string[];
+  _path?: string;
+  key?: string;
 }
 
 interface Props {
-  news: NewsItem
+  news: NewsItem;
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props>();
 
-const activeLocale = useActiveLocale()
+const activeLocale = useActiveLocale();
 
 const formattedDate = computed(() => {
   // No clock-based fallback: a dateless item simply shows no tag (and the
   // server and client renders stay identical).
-  if (!props.news.date) return ''
-  const date = new Date(props.news.date)
-  if (Number.isNaN(date.getTime())) return ''
-  return date.toLocaleDateString(activeLocale.value === 'zh-CN' ? 'zh-CN' : 'en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  })
-})
+  if (!props.news.date) return "";
+  const date = new Date(props.news.date);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString(
+    activeLocale.value === "zh-CN" ? "zh-CN" : "en-US",
+    {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    },
+  );
+});
 </script>
 
 <style scoped>
@@ -94,7 +101,7 @@ const formattedDate = computed(() => {
 }
 
 .news-card__link::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
 }

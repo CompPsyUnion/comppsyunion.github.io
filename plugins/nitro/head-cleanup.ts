@@ -4,10 +4,11 @@
 // them and the layer's Google Fonts <link> tags would survive there. Filter
 // the final head of every rendered response as a safety net — fonts are
 // self-hosted (src/public/fonts/), nothing may fetch Google Fonts at runtime.
-const BLOCKED = /<link[^>]*href="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>/g
+const BLOCKED =
+  /<link[^>]*href="https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"]*"[^>]*>/g;
 
 export default defineNitroPlugin((nitroApp) => {
-  nitroApp.hooks.hook('render:html', (html: { head: string[] }) => {
-    html.head = html.head.map(chunk => chunk.replace(BLOCKED, ''))
-  })
-})
+  nitroApp.hooks.hook("render:html", (html: { head: string[] }) => {
+    html.head = html.head.map((chunk) => chunk.replace(BLOCKED, ""));
+  });
+});

@@ -23,7 +23,7 @@ Autumn 2026 so far:
 - **S04 · 13 Nov** — Segment trees, practised on AtCoder, Codeforces and Nowcoder
 - **S05 · 20 Nov** — Game development and game engines; hash tables
 
-### Get started
+## Get started
 
 - Browse the [session site](https://comppsyunion.github.io/2627-weekly-session/) or the [repository](https://github.com/CompPsyUnion/2627-weekly-session).
 - Fork the repository, add your files under `Contents/<your-course>/`, and open a pull request against `CompPsyUnion/main` — the step-by-step workflow is in the repository's `CONTRIBUTING.md`.

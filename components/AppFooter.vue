@@ -12,13 +12,13 @@
             height="56"
             loading="lazy"
             decoding="async"
-          >
+          />
           <div class="footer__logo-text">
-            <span class="footer__brand-name">{{ t('footer.brand') }}</span>
-            <span class="footer__logo-sub">{{ t('footer.university') }}</span>
+            <span class="footer__brand-name">{{ t("footer.brand") }}</span>
+            <span class="footer__logo-sub">{{ t("footer.university") }}</span>
           </div>
         </div>
-        <p class="footer__tagline">{{ t('footer.tagline') }}</p>
+        <p class="footer__tagline">{{ t("footer.tagline") }}</p>
         <nav :aria-label="t('footer.follow')">
           <CpuSocials variant="dark" />
         </nav>
@@ -26,27 +26,38 @@
 
       <!-- Quick Links -->
       <div class="footer__links">
-        <h4 id="footer-quick-links" class="footer__heading">{{ t('footer.quickLinks') }}</h4>
+        <h4 id="footer-quick-links" class="footer__heading">
+          {{ t("footer.quickLinks") }}
+        </h4>
         <nav class="footer__nav" aria-labelledby="footer-quick-links">
           <NuxtLink
             v-for="item in quickLinks"
             :key="item.to"
             :to="item.to"
             class="footer__link"
-          >{{ t(item.labelKey) }}</NuxtLink>
+            >{{ t(item.labelKey) }}</NuxtLink
+          >
         </nav>
       </div>
 
       <!-- Contact -->
       <div class="footer__contact">
-        <h4 class="footer__heading">{{ t('footer.contact') }}</h4>
+        <h4 class="footer__heading">{{ t("footer.contact") }}</h4>
         <address class="footer__address">
           <p v-if="contactEmail">
-            <a :href="`mailto:${contactEmail}`" class="footer__email">{{ contactEmail }}</a>
+            <a :href="`mailto:${contactEmail}`" class="footer__email">{{
+              contactEmail
+            }}</a>
           </p>
-          <p class="footer__line">{{ t('cpu.social.wechat') }}</p>
+          <p class="footer__line">{{ t("cpu.social.wechat") }}</p>
           <p class="footer__line">
-            <a :href="CPU_DISCORD_URL" target="_blank" rel="noopener" class="footer__link">{{ t('cpu.social.discord') }}</a>
+            <a
+              :href="CPU_DISCORD_URL"
+              target="_blank"
+              rel="noopener"
+              class="footer__link"
+              >{{ t("cpu.social.discord") }}</a
+            >
           </p>
         </address>
       </div>
@@ -56,13 +67,29 @@
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <p class="footer__copyright">
-          &copy; {{ currentYear }} {{ t('footer.copyright') }}
+          &copy; {{ currentYear }} {{ t("footer.copyright") }}
         </p>
-        <p class="footer__disclaimer">{{ t('footer.disclaimer') }}</p>
+        <p class="footer__disclaimer">{{ t("footer.disclaimer") }}</p>
         <div class="footer__external" v-if="externalUrl">
-          <a :href="externalUrl" target="_blank" rel="noopener" class="footer__external-link">
-            {{ t(appConfig.markuxt?.contact?.externalLabelKey || 'footer.githubLink') }}
-            <LinkOut class="icon-inline" theme="outline" :size="12" fill="currentColor" :stroke-width="2" />
+          <a
+            :href="externalUrl"
+            target="_blank"
+            rel="noopener"
+            class="footer__external-link"
+          >
+            {{
+              t(
+                appConfig.markuxt?.contact?.externalLabelKey ||
+                  "footer.githubLink",
+              )
+            }}
+            <LinkOut
+              class="icon-inline"
+              theme="outline"
+              :size="12"
+              fill="currentColor"
+              :stroke-width="2"
+            />
           </a>
         </div>
       </div>
@@ -76,21 +103,23 @@
  * with the logo sticker, the socials row, a mono contact column and the
  * student-society disclaimer — no lab "director" block.
  */
-import LinkOut from '@icon-park/vue-next/es/icons/LinkOut'
-import { CPU_DISCORD_URL } from '~/composables/useCpuSocials'
+import LinkOut from "@icon-park/vue-next/es/icons/LinkOut";
+import { CPU_DISCORD_URL } from "~/composables/useCpuSocials";
 
-const { t } = useI18n()
-const appConfig = useAppConfig()
-const { withBase } = useBasePath()
-const currentYear = new Date().getFullYear()
+const { t } = useI18n();
+const appConfig = useAppConfig();
+const { withBase } = useBasePath();
+const currentYear = new Date().getFullYear();
 
-const contactEmail = computed(() => appConfig.markuxt?.contact?.email || '')
-const externalUrl = computed(() => appConfig.markuxt?.contact?.externalUrl || '')
+const contactEmail = computed(() => appConfig.markuxt?.contact?.email || "");
+const externalUrl = computed(
+  () => appConfig.markuxt?.contact?.externalUrl || "",
+);
 
 // Quick links from navigation config (exclude home)
 const quickLinks = computed(() =>
-  (appConfig.markuxt?.navigation || []).filter(item => item.to !== '/')
-)
+  (appConfig.markuxt?.navigation || []).filter((item) => item.to !== "/"),
+);
 </script>
 
 <style scoped>

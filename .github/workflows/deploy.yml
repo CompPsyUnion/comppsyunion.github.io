@@ -4,19 +4,19 @@ on:
   push:
     branches: [main]
     paths:
-      - 'src/**'              # Content, i18n, public assets
-      - 'pages/**'            # Route overrides
-      - 'components/**'       # Site components + layer overrides
-      - 'composables/**'
-      - 'plugins/**'
-      - 'layouts/**'
-      - 'styles/**'           # Tokens + theme
-      - 'nuxt.config.ts'     # Nuxt configuration
-      - 'package.json'        # Package configuration
-      - 'pnpm-lock.yaml'      # Lock file
-      - 'tsconfig.json'      # TypeScript configuration
-      - 'app.config.ts'      # App configuration
-      - '.github/workflows/deploy.yml' # Workflow file itself
+      - "src/**" # Content, i18n, public assets
+      - "pages/**" # Route overrides
+      - "components/**" # Site components + layer overrides
+      - "composables/**"
+      - "plugins/**"
+      - "layouts/**"
+      - "styles/**" # Tokens + theme
+      - "nuxt.config.ts" # Nuxt configuration
+      - "package.json" # Package configuration
+      - "pnpm-lock.yaml" # Lock file
+      - "tsconfig.json" # TypeScript configuration
+      - "app.config.ts" # App configuration
+      - ".github/workflows/deploy.yml" # Workflow file itself
   workflow_dispatch:
 
 # Sets permissions of GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -40,8 +40,7 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: 10
+        # pnpm version comes from package.json ("packageManager").
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -51,6 +50,11 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: |
+          pnpm exec prettier --check .
+          pnpm exec eslint .
 
       - name: Compute base URL from repository name
         id: base_url

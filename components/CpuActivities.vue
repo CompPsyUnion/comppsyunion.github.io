@@ -10,7 +10,12 @@
       <div class="cpu-activities__grid">
         <!-- data-reveal lives on the wrapper: the card's own hover transform
              would otherwise lose to the reveal rule's specificity -->
-        <div v-for="(activity, i) in activities" :key="activity.title" data-reveal :style="{ '--i': i % 5 }">
+        <div
+          v-for="(activity, i) in activities"
+          :key="activity.title"
+          data-reveal
+          :style="{ '--i': i % 5 }"
+        >
           <CpuActivityCard
             :index="i + 1"
             :title="activity.title"
@@ -24,8 +29,8 @@
 </template>
 
 <script setup lang="ts">
-const { t } = useI18n()
-const activities = useCpuActivities()
+const { t } = useI18n();
+const activities = useCpuActivities();
 </script>
 
 <style scoped>
