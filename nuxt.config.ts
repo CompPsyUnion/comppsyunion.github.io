@@ -22,10 +22,27 @@ export default defineNuxtConfig({
         defaultLocale: 'en',
     },
 
-    // Site-specific head — TODO: replace /images/logo.png with your own
+    // Site-specific head. The icon entry shares rel + href with the layer's own
+    // <link rel="icon">, so unhead dedupes them into a single tag; the preload
+    // matches the @font-face in styles/_tokens.css (fonts are self-hosted).
     app: {
         head: {
-            link: [{ rel: 'icon', type: 'image/png', href: '/images/logo.png' }],
+            // Defaults for every document — notably the 404.html / 200.html shells,
+            // which are emitted without the Nuxt app (and therefore without the
+            // layout's useHead): pages override both through their own useHead.
+            htmlAttrs: {
+                lang: 'en',
+            },
+            title: 'Computer Psycho Union (CPU)',
+            meta: [
+                { name: 'theme-color', media: '(prefers-color-scheme: light)', content: '#faf9f5' },
+                { name: 'theme-color', media: '(prefers-color-scheme: dark)', content: '#0b0c11' },
+            ],
+            link: [
+                { rel: 'icon', type: 'image/png', href: '/images/logo.png' },
+                { rel: 'apple-touch-icon', sizes: '180x180', href: '/images/apple-touch-icon.png' },
+                { rel: 'preload', as: 'font', type: 'font/woff2', crossorigin: '', href: '/fonts/archivo-black-latin-400-normal.woff2' },
+            ],
         },
     },
 
@@ -43,65 +60,53 @@ export default defineNuxtConfig({
         },
     },
 
-    // Runtime app config (markuxt theme options) — customize everything below for your site.
+    // Runtime app config (markuxt theme options).
     // Field contract: see node_modules/@markuxt/markuxt/app.config.d.ts
     appConfig: {
         markuxt: {
-            // TODO: replace with your institution/lab logo (place under src/public/images/)
+            // Official logo (640x640 PNG on a square #FCD202 field). The header
+            // shows the glasses-and-hair mark cropped out of it with CSS.
             logo: {
-                src: '/images/logo.png',
+                src: '/images/cpu-logo.png',
             },
             navigation: [
                 { to: '/', labelKey: 'nav.home' },
                 { to: '/members', labelKey: 'nav.members' },
-                { to: '/publications', labelKey: 'nav.publications' },
                 { to: '/projects', labelKey: 'nav.projects' },
-                { to: '/positions', labelKey: 'nav.positions' },
                 { to: '/news', labelKey: 'nav.news' },
+                { to: '/positions', labelKey: 'nav.positions' },
             ],
-            // TODO: replace with your lab's contact email and institution URL
             contact: {
-                email: 'contact@your-lab.edu',
-                externalUrl: 'https://your-university.edu',
-                externalLabelKey: 'footer.universityLink',
+                email: 'computerpsychounion@nottingham.edu.cn',
+                externalUrl: 'https://github.com/CompPsyUnion',
+                externalLabelKey: 'footer.githubLink',
             },
-            // TODO: replace carousel images with your own (place under src/public/images/)
-            carousel: {
-                fallbackImage: '/images/logo.png',
-                images: [
-                    {
-                        src: '/images/logo.png',
-                        alt: 'Lab logo',
-                        caption: 'Your Lab at Your University',
-                    },
-                    {
-                        src: '/images/logo.png',
-                        alt: 'Team photo',
-                        caption: 'Meet our team!',
-                    },
-                ],
-            },
-            // Homepage research-area cards.
-            // Icons are registered in ./plugins/icons.ts; labels live in src/i18n/*.json.
-            researchAreas: [
-                { icon: 'IconSearch', titleKey: 'research.area1', descKey: 'research.area1Desc' },
-                { icon: 'IconRobot', titleKey: 'research.area2', descKey: 'research.area2Desc' },
-                { icon: 'IconNeural', titleKey: 'research.area3', descKey: 'research.area3Desc' },
-                { icon: 'IconAssemblyLine', titleKey: 'research.area4', descKey: 'research.area4Desc' },
-            ],
 
-            // Member categories shown on the Members page. `key` matches the
-            // `category:` field in each member's markdown; `labelKey` is an
-            // i18n key in src/i18n/*.json. Array order = display / filter /
-            // sort order. Customize freely — there are no built-in defaults.
+            // Member categories. `key` matches the `category:` field in
+            // src/members/<key>/*.md; `labelKey` is an i18n key in
+            // src/i18n/*.json. Array order = display / filter / sort order.
+            // The Executive Committee (ec) is listed by academic year; tech
+            // holds the Tech Group's speakers and contributors. The Publicity
+            // & Ideation Group is one of the association's three bodies (see
+            // the home About section) but has no publicly listed members, so
+            // it has no member category.
             members: {
                 categories: [
-                    { key: 'staff', labelKey: 'members.staff' },
-                    { key: 'research-students', labelKey: 'members.researchStudents' },
-                    { key: 'research-assistants', labelKey: 'members.researchAssistants' },
-                    { key: 'alumni', labelKey: 'members.alumni' },
+                    { key: 'ec', labelKey: 'members.ec', groupByRole: true },
+                    { key: 'tech', labelKey: 'members.tech', groupByRole: true },
                 ],
             },
+        },
+    },
+
+    nitro: {
+        // Safety net for pages rendered outside the Nuxt app (404.html, 200.html):
+        // strips the layer's Google Fonts <link> tags from the final head.
+        plugins: ['~~/plugins/nitro/head-cleanup.ts'],
+        prerender: {
+            // Publications are not part of this site. RegExp (not a string) so the rule
+            // also holds when the site is built under a non-root app.baseURL.
+            ignore: [/^(\/[^/]+)?\/publications(\/|$)/],
         },
     },
 });

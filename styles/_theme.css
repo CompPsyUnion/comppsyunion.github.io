@@ -1,94 +1,982 @@
-/* Sunset theme overrides — applied on top of markuxt's seaside defaults.
- * Only variables that differ from seaside are listed here. */
+/* CPU theme — light = Marp (white / ink / yellow), dark = machine-room black.
+ * Every --color-*, --surface-*, --header-*, --nav-hover-bg, --accent-*, --footer-*,
+ * --status-*, --page-grid-*, --carousel-*, --code-success and --mermaid-* token
+ * the layer reads is redefined in BOTH blocks (light in :root, dark under
+ * html[data-color-mode='dark'], which out-specifies :root regardless of order).
+ * Mode-independent brand tokens (--cpu-*) are read by the Cpu* components.
+ * This file also carries the global restyles of the layer components and the
+ * keyframes; it is concatenated AFTER the layer CSS, so equal selectors win. */
 
 :root {
-  --color-primary: #5b2d1f;
-  --color-primary-light: #8a4b33;
-  --color-accent: #f59e0b;
-  --color-accent-hover: #d97706;
-  --color-secondary: #d96c3d;
-  --color-secondary-light: #ef9a72;
-  --color-bg: #fff7f0;
-  --color-bg-alt: #ffffff;
-  --color-text: #3c2419;
-  --color-text-muted: #87624f;
-  --color-border: #f0dccf;
+  /* Brand palette (mode-independent; custom components read these) */
+  --cpu-yellow: #f7d447;
+  --cpu-yellow-soft: #f9dd74;
+  --cpu-yellow-bright: #ffe066;
+  --cpu-gold: #d4a017;
+  --cpu-ink: #111111;
+  --cpu-black: #0b0c11;
+  --cpu-panel: #12141c;
+  --cpu-raise: #171a24;
+  --cpu-paper: #ecebe4;
+  --cpu-steel: #8f92a0;
+  --cpu-faint: #565a68;
+  --cpu-grid: #e3d5a8;
+  --cpu-white: #ffffff;
+  --cpu-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --cpu-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --shadow-offset: #f7d447;
+  /* Canvas field colours (read by CpuChevronField via getComputedStyle) */
+  --cpu-field-bg: #0b0c11;
+  --cpu-field-glyph: #f7d447;
+  /* Blueprint guides (--cpu-grid in light, a faint paper line in dark) */
+  --cpu-guide: #e3d5a8;
+  /* Stat numbers: outlined→solid words — ink on paper in light, yellow on black in dark */
+  --cpu-stat-word: #111111;
 
-  --surface-brand: #5b2d1f;
-  --surface-brand-strong: #8a4b33;
-  --page-grid-color: rgb(91 45 31 / 0.022);
-  --page-grid-color-strong: rgb(91 45 31 / 0.036);
-  --header-bg: rgb(255 247 240 / 0.9);
-  --header-bg-strong: rgb(255 252 248 / 0.96);
-  --header-shadow: 0 2px 20px rgb(91 45 31 / 0.1);
-  --nav-hover-bg: rgb(217 108 61 / 0.1);
-  --accent-soft: rgb(245 158 11 / 0.14);
-  --accent-shadow: 0 10px 20px -5px rgb(245 158 11 / 0.34);
-  --accent-shadow-soft: 0 4px 12px rgb(245 158 11 / 0.24);
-  --mermaid-node-bg: #fdf0e6;
-  --mermaid-node-border: #d96c3d;
-  --mermaid-node-text: #5b2d1f;
-  --mermaid-line: #87624f;
+  /* Text — ink in light mode */
+  --color-primary: #111111;
+  --color-primary-light: #3a3a38;
+  --color-accent: #f7d447;
+  --color-accent-hover: #f9dd74;
+  --color-secondary: #111111;
+  --color-secondary-light: #3a3a38;
+  --color-bg: #faf9f5;
+  --color-bg-alt: #ffffff;
+  --color-text: #111111;
+  --color-text-muted: #5f5c55;
+  --color-border: #e6e2d5;
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #f7d447;
+  --color-on-accent: #111111;
+  --color-on-brand: #f7d447;
+  --color-on-brand-muted: rgb(247 212 71 / 0.78);
+  --color-on-brand-soft: rgb(247 212 71 / 0.32);
+
+  /* Surfaces — the brand surface is black with yellow text in light mode */
+  --surface-brand: #111111;
+  --surface-brand-strong: #2a2a28;
+  --surface-raised: #ffffff;
+  --surface-soft: rgb(250 249 245 / 0.7);
+  --surface-soft-strong: rgb(250 249 245 / 0.9);
+  --surface-frosted: rgb(255 255 255 / 0.9);
+  --surface-frosted-strong: rgb(255 255 255 / 0.96);
+  --surface-overlay: rgb(17 17 17 / 0.72);
+  --surface-media-overlay: rgb(17 17 17 / 0.85);
+  --surface-code: #f6f1de;
+  --surface-code-header: #f4ecd7;
+  --surface-code-hover: rgb(17 17 17 / 0.06);
+  --surface-code-line: #f6f1de;
+  --surface-table-row-alt: #fdf6dd;
+
+  /* Page grid — blueprint beige, 40px cells (the layer sets background-size) */
+  --page-grid-color: rgb(227 213 168 / 0.35);
+  --page-grid-color-strong: rgb(227 213 168 / 0.6);
+  --page-grid-pattern:
+    linear-gradient(var(--page-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--page-grid-color) 1px, transparent 1px);
+  --page-grid-pattern-strong:
+    linear-gradient(var(--page-grid-color-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--page-grid-color-strong) 1px, transparent 1px);
+
+  /* Header + nav */
+  --header-bg: rgb(250 249 245 / 0.86);
+  --header-bg-strong: rgb(250 249 245 / 0.96);
+  --header-shadow: 0 1px 0 var(--color-border), 0 14px 32px -20px rgb(17 17 17 / 0.35);
+  --nav-hover-bg: rgb(17 17 17 / 0.06);
+
+  /* Accent shadows / controls */
+  --accent-soft: rgb(247 212 71 / 0.28);
+  --accent-shadow: 7px 7px 0 #f7d447;
+  --accent-shadow-soft: 4px 4px 0 #f7d447;
+  --control-shadow: 4px 4px 0 #f7d447;
+
+  /* Carousel (layer Hero unused, kept for completeness) */
+  --carousel-dot: rgb(17 17 17 / 0.4);
+  --carousel-dot-hover: rgb(17 17 17 / 0.7);
+  --carousel-progress-track: rgb(17 17 17 / 0.16);
+
+  /* Footer is black in both modes */
+  --footer-link: rgb(236 235 228 / 0.82);
+  --footer-link-muted: rgb(236 235 228 / 0.66);
+  --footer-border: rgb(236 235 228 / 0.12);
+
+  /* Project status — monochrome + yellow, distinguished by fill strength + label */
+  --status-open-bg: rgb(247 212 71 / 0.35);
+  --status-open-text: #111111;
+  --status-open-solid: #f7d447;
+  --status-ongoing-bg: #111111;
+  --status-ongoing-text: #f7d447;
+  --status-ongoing-solid: #111111;
+  --status-completed-bg: rgb(17 17 17 / 0.08);
+  --status-completed-text: #4a4a45;
+  --status-completed-solid: #8c8a80;
+  --status-maintained-bg: rgb(227 213 168 / 0.45);
+  --status-maintained-text: #111111;
+  --status-maintained-solid: #111111;
+
+  /* Code + diagrams */
+  --code-success: #1a7f37;
+  --mermaid-node-bg: #fdfaf0;
+  --mermaid-node-border: #111111;
+  --mermaid-node-text: #111111;
+  --mermaid-line: #5f5c55;
 }
 
 html[data-color-mode='dark'] {
-  --color-primary: #ffe5d6;
-  --color-primary-light: #f3b69a;
-  --color-accent: #ffbf66;
-  --color-accent-hover: #ffd28d;
-  --color-secondary: #f08a63;
-  --color-secondary-light: #f6b08e;
-  --color-bg: #160d0a;
-  --color-bg-alt: #241612;
-  --color-text: #f8e8de;
-  --color-text-muted: #c5a293;
-  --color-border: #4a3026;
+  --shadow-offset: #f7d447;
+  --cpu-guide: rgb(236 235 228 / 0.14);
+  --cpu-stat-word: #f7d447;
 
-  --surface-brand: #5b2d1f;
-  --surface-brand-strong: #8a4b33;
-  --page-grid-color: rgb(255 191 102 / 0.05);
-  --page-grid-color-strong: rgb(255 191 102 / 0.08);
-  --header-bg: rgb(22 13 10 / 0.82);
-  --header-bg-strong: rgb(36 22 18 / 0.94);
-  --header-shadow: 0 14px 40px rgb(0 0 0 / 0.24);
-  --nav-hover-bg: rgb(240 138 99 / 0.12);
-  --accent-soft: rgb(255 191 102 / 0.18);
-  --accent-shadow: 0 12px 24px -6px rgb(255 191 102 / 0.26);
-  --accent-shadow-soft: 0 4px 16px rgb(255 191 102 / 0.18);
-  --mermaid-node-bg: #3a2118;
-  --mermaid-node-border: #f08a63;
-  --mermaid-node-text: #f8e8de;
-  --mermaid-line: #c5a293;
+  --color-primary: #ecebe4;
+  --color-primary-light: #c9c8bf;
+  --color-accent: #f7d447;
+  --color-accent-hover: #ffe066;
+  --color-secondary: #f7d447;
+  --color-secondary-light: #ffe28a;
+  --color-bg: #0b0c11;
+  --color-bg-alt: #12141c;
+  --color-text: #ecebe4;
+  --color-text-muted: #8f92a0;
+  --color-border: #252935;
+  --color-on-primary: #0b0c11;
+  --color-on-secondary: #111111;
+  --color-on-accent: #111111;
+  --color-on-brand: #111111;
+  --color-on-brand-muted: rgb(17 17 17 / 0.78);
+  --color-on-brand-soft: rgb(17 17 17 / 0.32);
+
+  --surface-brand: #f7d447;
+  --surface-brand-strong: #f9dd74;
+  --surface-raised: #171a24;
+  --surface-soft: rgb(18 20 28 / 0.66);
+  --surface-soft-strong: rgb(18 20 28 / 0.82);
+  --surface-frosted: rgb(11 12 17 / 0.84);
+  --surface-frosted-strong: rgb(18 20 28 / 0.94);
+  --surface-overlay: rgb(11 12 17 / 0.78);
+  --surface-media-overlay: rgb(11 12 17 / 0.88);
+  --surface-code: #0f1118;
+  --surface-code-header: #171a24;
+  --surface-code-hover: rgb(236 235 228 / 0.08);
+  --surface-code-line: #0f1118;
+  --surface-table-row-alt: #15171f;
+
+  --page-grid-color: rgb(236 235 228 / 0.035);
+  --page-grid-color-strong: rgb(236 235 228 / 0.06);
+
+  --header-bg: rgb(11 12 17 / 0.78);
+  --header-bg-strong: rgb(18 20 28 / 0.94);
+  --header-shadow: 0 1px 0 rgb(236 235 228 / 0.08), 0 14px 40px rgb(0 0 0 / 0.45);
+  --nav-hover-bg: rgb(247 212 71 / 0.1);
+
+  --accent-soft: rgb(247 212 71 / 0.14);
+  --accent-shadow: 7px 7px 0 #f7d447;
+  --accent-shadow-soft: 4px 4px 0 #f7d447;
+  --control-shadow: 4px 4px 0 #f7d447;
+
+  --carousel-dot: rgb(236 235 228 / 0.34);
+  --carousel-dot-hover: rgb(236 235 228 / 0.66);
+  --carousel-progress-track: rgb(236 235 228 / 0.16);
+
+  --footer-link: rgb(236 235 228 / 0.82);
+  --footer-link-muted: rgb(236 235 228 / 0.66);
+  --footer-border: rgb(236 235 228 / 0.12);
+
+  --status-open-bg: rgb(247 212 71 / 0.16);
+  --status-open-text: #ffe28a;
+  --status-open-solid: #f7d447;
+  --status-ongoing-bg: #f7d447;
+  --status-ongoing-text: #111111;
+  --status-ongoing-solid: #111111;
+  --status-completed-bg: rgb(236 235 228 / 0.1);
+  --status-completed-text: #c9c8bf;
+  --status-completed-solid: #8f92a0;
+  --status-maintained-bg: rgb(227 213 168 / 0.14);
+  --status-maintained-text: #f3e9c6;
+  --status-maintained-solid: #e3d5a8;
+
+  --code-success: #6ee7a8;
+  --mermaid-node-bg: #171a24;
+  --mermaid-node-border: #f7d447;
+  --mermaid-node-text: #ecebe4;
+  --mermaid-line: #8f92a0;
 }
 
-@media (prefers-color-scheme: dark) {
-  html[data-color-mode='auto'] {
-    --color-primary: #ffe5d6;
-    --color-primary-light: #f3b69a;
-    --color-accent: #ffbf66;
-    --color-accent-hover: #ffd28d;
-    --color-secondary: #f08a63;
-    --color-secondary-light: #f6b08e;
-    --color-bg: #160d0a;
-    --color-bg-alt: #241612;
-    --color-text: #f8e8de;
-    --color-text-muted: #c5a293;
-    --color-border: #4a3026;
+/* ============================================
+   Global rules
+   ============================================ */
 
-    --surface-brand: #5b2d1f;
-    --surface-brand-strong: #8a4b33;
-    --page-grid-color: rgb(255 191 102 / 0.05);
-    --page-grid-color-strong: rgb(255 191 102 / 0.08);
-    --header-bg: rgb(22 13 10 / 0.82);
-    --header-bg-strong: rgb(36 22 18 / 0.94);
-    --header-shadow: 0 14px 40px rgb(0 0 0 / 0.24);
-    --nav-hover-bg: rgb(240 138 99 / 0.12);
-    --accent-soft: rgb(255 191 102 / 0.18);
-    --accent-shadow: 0 12px 24px -6px rgb(255 191 102 / 0.26);
-    --accent-shadow-soft: 0 4px 16px rgb(255 191 102 / 0.18);
-    --mermaid-node-bg: #3a2118;
-    --mermaid-node-border: #f08a63;
-    --mermaid-node-text: #f8e8de;
-    --mermaid-line: #c5a293;
+html {
+  font-synthesis: none;
+  font-synthesis-weight: none;
+}
+
+/* English copy embeds Chinese terms (宁诺CPU): keep them whole — CJK runs break
+ * only at spaces/punctuation. Chinese pages keep normal per-character breaking. */
+html[lang='en'] body {
+  word-break: keep-all;
+}
+
+/* Body keeps the blueprint grid (beige in light, whisper-faint in dark) but
+ * must never scroll sideways because of the decorative layers. */
+body {
+  overflow-x: hidden;
+}
+
+/* Links: ink text with a yellow highlighter underline (light) / yellow text (dark) */
+a {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--cpu-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--color-primary);
+  text-decoration-color: var(--color-primary);
+}
+
+html[data-color-mode='dark'] a {
+  text-decoration-color: rgb(247 212 71 / 0.45);
+}
+
+html[data-color-mode='dark'] a:hover {
+  text-decoration-color: var(--cpu-yellow);
+}
+
+/* Square list markers (the layer forces '•' + colour with !important at the same specificity) */
+ul > li::before {
+  content: '' !important;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  background: var(--cpu-yellow);
+  box-shadow: 0 0 0 1px var(--cpu-ink);
+}
+
+ol > li::before {
+  font-family: var(--font-mono);
+  color: var(--color-secondary) !important;
+}
+
+/* Focus ring — ink in light mode, yellow in dark mode */
+:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 2px;
+}
+
+/* Fixed-colour surfaces: an ink ring would vanish on the black hero, footer,
+ * error page and structure card in light mode, and a yellow one on the yellow
+ * JOIN block in dark mode. Ring in the colour that contrasts with each surface. */
+.cpu-hero :focus-visible,
+.footer :focus-visible,
+.error-page :focus-visible,
+.cpu-about__structure :focus-visible {
+  outline-color: var(--cpu-yellow);
+}
+
+.cpu-join :focus-visible {
+  outline-color: var(--cpu-ink);
+}
+
+/* Buttons — sticker press; mono uppercase everywhere */
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.4rem;
+  box-shadow: 4px 4px 0 var(--cpu-yellow);
+  transition:
+    transform var(--transition-fast) var(--cpu-ease-out),
+    box-shadow var(--transition-fast) var(--cpu-ease-out),
+    background-color var(--transition-fast) var(--cpu-ease-out),
+    color var(--transition-fast) var(--cpu-ease-out);
+}
+
+.btn.btn-primary {
+  background: var(--cpu-black);
+  color: var(--cpu-yellow);
+}
+
+.btn.btn-primary:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--cpu-yellow);
+}
+
+.btn.btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--cpu-yellow);
+}
+
+html[data-color-mode='dark'] .btn.btn-primary {
+  background: var(--cpu-yellow);
+  color: var(--cpu-ink);
+  box-shadow: 4px 4px 0 var(--cpu-paper);
+}
+
+html[data-color-mode='dark'] .btn.btn-primary:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--cpu-paper);
+}
+
+html[data-color-mode='dark'] .btn.btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--cpu-paper);
+}
+
+.positions-page .positions-contact .btn.btn-primary:hover {
+  background: var(--cpu-black);
+  color: var(--cpu-yellow);
+}
+
+html[data-color-mode='dark'] .positions-page .positions-contact .btn.btn-primary:hover {
+  background: var(--cpu-yellow);
+  color: var(--cpu-ink);
+}
+
+.btn.btn-secondary {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  box-shadow: none;
+}
+
+.btn.btn-secondary:hover {
+  background: var(--surface-brand);
+  color: var(--color-on-brand);
+  transform: none;
+}
+
+/* Badges are square mono tags (radius comes from --radius-full = 0) */
+.badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============================================
+   Layer listing pages
+   ============================================ */
+
+/* Listing wrappers: one consistent gap under the fixed header at every width */
+.layout .main .projects-page,
+.layout .main .positions-page,
+.layout .main .news-page,
+.layout .main .members-page {
+  padding-top: 0;
+}
+
+.layout .main .projects-page > .section,
+.layout .main .positions-page > .section,
+.layout .main .news-page > .section,
+.layout .main .members-page > .section {
+  padding-top: calc(var(--header-height) + var(--spacing-lg));
+}
+
+.projects-page .projects-grid .project-card {
+  box-shadow: var(--shadow-md);
+}
+
+.projects-page .projects-grid .project-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+/* Project cards have no cover image: a black sticker tile with the yellow status icon */
+.projects-page .projects-grid .project-card__image-placeholder {
+  background: var(--cpu-black);
+  color: var(--cpu-yellow);
+}
+
+.projects-page .status-filter {
+  box-shadow: var(--shadow-sm);
+}
+
+.projects-page .status-filter .status-filter__btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.projects-page .status-filter .status-filter__btn--active {
+  background: var(--cpu-yellow);
+  color: var(--cpu-ink);
+  box-shadow: 2px 2px 0 var(--cpu-ink);
+}
+
+.projects-page .status-filter .status-filter__dot {
+  border-radius: 0;
+}
+
+/* Hover tooltips are mouse-only; on phones they overflowed the viewport */
+@media (max-width: 768px), (hover: none) {
+  .projects-page .status-filter .tooltip,
+  .projects-page .projects-grid .tooltip {
+    display: none;
   }
+}
+
+.positions-page .positions-grid .position-card {
+  box-shadow: var(--shadow-md);
+}
+
+.positions-page .positions-grid .position-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+.positions-page .positions-grid .position-card:hover .position-card__cta {
+  color: var(--color-primary);
+}
+
+.positions-page .positions-grid .position-card__cta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.positions-page .section .positions-intro {
+  border-left: 4px solid var(--cpu-yellow);
+  box-shadow: var(--shadow-md);
+}
+
+.positions-page .positions-contact .btn {
+  box-shadow: var(--control-shadow);
+}
+
+.members-listing section.members-role h3.members-role__title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+.members-listing .members-filter .filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+/* Member cards are horizontal (avatar | text): give the text room. Three
+ * classes deep to outrank the layer's scoped .members-grid[data-v-…]. */
+.members-listing .members-category .members-grid {
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+
+@media (max-width: 640px) {
+  .members-listing .members-category .members-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.members-listing .no-results {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+  padding: var(--spacing-xl);
+  text-align: center;
+}
+
+/* ============================================
+   Detail pages: no decorative blobs, icons inherit the brand bar colour,
+   body links/bullets follow the brand markers
+   ============================================ */
+
+.member-profile-page .member-profile__shape,
+.project-page .project__shape,
+.position-page .position__shape {
+  display: none !important;
+}
+
+.profile-section .profile-section__header .profile-section__icon,
+.project-section .project-section__header .project-section__icon,
+.position-section .position-section__header .position-section__icon {
+  color: inherit;
+}
+
+/* Profile badge: the layer's accent→secondary gradient would be ink-on-ink in light mode */
+.member-profile-page .profile-header .profile-header__badge {
+  background: var(--cpu-yellow);
+  color: var(--cpu-ink);
+  box-shadow: var(--accent-shadow-soft);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  align-self: flex-start; /* the layer lets it stretch across the column */
+}
+
+.member-profile-page .profile-header__image-wrapper .profile-header__image {
+  box-shadow: var(--shadow-md);
+}
+
+.member-profile-page .profile-section .interest-tag {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.member-profile-page .profile-content .profile-section__body--content a:hover,
+.project-page .project-content .project-section__body--content a:hover,
+.position-page .position-content .position-section__body--content a:hover {
+  color: var(--color-primary);
+}
+
+.member-profile-page .profile-content .profile-section__body--content li::before,
+.project-page .project-content .project-section__body--content li::before,
+.position-page .position-content .project-section__body--content li::before {
+  content: '' !important;
+  top: 0.5em;
+  width: 10px;
+  height: 10px;
+  background: var(--cpu-yellow);
+  box-shadow: 0 0 0 1px var(--cpu-ink);
+  color: transparent;
+}
+
+/* Requirements list on the "Join us" page: square markers too */
+.position-page .position-section__body .requirements-list li::before {
+  content: '' !important;
+  top: 0.5em;
+  width: 10px;
+  height: 10px;
+  background: var(--cpu-yellow);
+  box-shadow: 0 0 0 1px var(--cpu-ink);
+}
+
+.position-page .position-content .apply-link {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: var(--control-shadow);
+  border-radius: 0;
+}
+
+.position-page .position-content .apply-link:hover {
+  background: var(--cpu-yellow);
+  color: var(--cpu-ink);
+}
+
+/* News photos are raw <figure> blocks (a Markdown image would be hoisted out of
+ * its <p> by the HTML parser — see src/news/readme.md) */
+.news-post-page .news-post__content figure {
+  margin: 0 0 var(--spacing-xl);
+}
+
+.news-post-page .news-post__content figcaption {
+  margin-top: var(--spacing-sm);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* Back links on detail pages */
+.member-profile-page a.member-profile__back,
+.project-page a.project__back,
+.position-page a.position__back {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Detail pages read as prose: cap the measure instead of spanning 1280px */
+.news-post-page .container,
+.project-page .project-page__container,
+.position-page .position-page__container,
+.member-profile-page .profile-page__container {
+  max-width: 1000px;
+}
+
+/* Project detail meta bar (pages/projects/[...slug].vue) */
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.project-meta__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm) var(--spacing-lg);
+  margin: 0;
+}
+
+.project-meta__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--spacing-xs) var(--spacing-sm);
+  margin: 0;
+}
+
+.project-meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.project-meta dd {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text);
+}
+
+.project-meta .chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+  font: 400 0.6875rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+}
+
+.project-meta .btn {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  padding: 0.6rem 1rem;
+}
+
+.project-meta .btn.btn-secondary {
+  box-shadow: none;
+}
+
+/* Header colour toggle (layer component, scoped styles) */
+.header .header__controls button.color-mode-toggle:hover,
+.header .header__mobile-controls button.color-mode-toggle:hover {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Markdown tables → Marp */
+table:has(thead) thead th {
+  background: var(--cpu-yellow);
+  color: var(--cpu-ink);
+  border: 2px solid var(--cpu-ink);
+}
+
+table:has(thead) td {
+  border: 1px solid var(--cpu-ink);
+}
+
+/* Error page (no header/footer in the layer's error.vue): black in both modes.
+ * The scoped layer rules carry [data-v-…] (0,2,0) — add `body` to outrank them. */
+body .error-page {
+  background: var(--cpu-black);
+}
+
+body .error-page .error-page__code {
+  color: var(--cpu-yellow);
+  opacity: 1;
+  font-weight: 400;
+}
+
+body .error-page .error-page__title {
+  color: var(--cpu-paper);
+  font-weight: 800;
+}
+
+body .error-page .error-page__description {
+  color: var(--cpu-steel);
+}
+
+body .error-page .btn.btn-primary {
+  background: var(--cpu-yellow);
+  color: var(--cpu-ink);
+  box-shadow: 4px 4px 0 var(--cpu-paper);
+  text-decoration: none;
+}
+
+body .error-page .btn.btn-primary:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--cpu-paper);
+}
+
+/* ============================================
+   Blueprint guides — the Marp page margin. Sections are full-width
+   `<section class="cpu-section">` wrappers around a `.container`; the two
+   dashed rules sit 32px outside the container edge when there is room.
+   ============================================ */
+
+.cpu-section {
+  position: relative;
+  padding-top: var(--spacing-2xl);
+  padding-bottom: var(--spacing-2xl);
+}
+
+@media (min-width: 1024px) {
+  .cpu-section {
+    padding-top: var(--spacing-3xl);
+    padding-bottom: var(--spacing-3xl);
+  }
+}
+
+.cpu-section::before,
+.cpu-section::after {
+  content: '';
+  position: absolute;
+  top: var(--spacing-md);
+  bottom: var(--spacing-md);
+  width: 0;
+  border-left: 2px dashed var(--cpu-guide);
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .cpu-section::before {
+    display: block;
+    left: max(8px, calc((100% - 1280px) / 2 - 32px));
+  }
+
+  .cpu-section::after {
+    display: block;
+    right: max(8px, calc((100% - 1280px) / 2 - 32px));
+  }
+}
+
+/* ============================================
+   Scroll reveal — progressive under html.js (set before first paint by the
+   layer). Without JS nothing is ever hidden; under reduced motion nothing moves.
+   ============================================ */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s var(--cpu-ease-out),
+    transform 0.6s var(--cpu-ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms);
+}
+
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================
+   Mega word — outlined → solid wipe (CpuMegaWord: hero, stats, JOIN)
+   ============================================ */
+
+.cpu-word {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cpu-word__stack {
+  position: relative;
+  display: inline-block;
+}
+
+.cpu-word__outline {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--word-stroke, var(--cpu-yellow));
+}
+
+/* CJK words: heavy Noto Sans SC glyphs are stored as overlapping stroke
+ * components, and a text-stroke on a transparent fill outlines every component
+ * (skeleton-like lines). Draw their outline with text-shadow instead — it uses
+ * the normal fill path — and paint the interior in the surface colour. */
+.cpu-word--cjk .cpu-word__outline {
+  -webkit-text-stroke: 0;
+  color: var(--word-bg, transparent);
+  text-shadow:
+    3px 0 0 var(--word-stroke, var(--cpu-yellow)),
+    -3px 0 0 var(--word-stroke, var(--cpu-yellow)),
+    0 3px 0 var(--word-stroke, var(--cpu-yellow)),
+    0 -3px 0 var(--word-stroke, var(--cpu-yellow)),
+    2px 2px 0 var(--word-stroke, var(--cpu-yellow)),
+    -2px -2px 0 var(--word-stroke, var(--cpu-yellow)),
+    2px -2px 0 var(--word-stroke, var(--cpu-yellow)),
+    -2px 2px 0 var(--word-stroke, var(--cpu-yellow));
+}
+
+.cpu-word--cjk .cpu-word__fill {
+  -webkit-text-stroke: 0;
+}
+
+.cpu-word__fill {
+  position: absolute;
+  inset: 0;
+  color: var(--word-fill, var(--cpu-yellow));
+  /* same stroke as the outline, in the fill colour: the fill layer is then
+   * always a superset of the outlined glyph (CJK faces render stroked and
+   * plain text with slightly different contours). paint-order draws the
+   * stroke first and the plain fill over it, which also hides the tiny
+   * self-intersection holes Chrome leaves when stroking CJK hook contours. */
+  -webkit-text-stroke: 3px var(--word-fill, var(--cpu-yellow));
+  paint-order: stroke fill;
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+
+.cpu-word--on .cpu-word__fill {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path var(--word-duration, 1.2s) var(--cpu-ease-out);
+}
+
+/* Glitch slices: two clipped copies of the word that shear sideways for
+ * 320 ms every 4 s. Yellow / warm-ink only — no RGB split. */
+.cpu-word__glitch {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.cpu-word__glitch::before,
+.cpu-word__glitch::after {
+  content: attr(data-word);
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+}
+
+.cpu-word__glitch::before {
+  color: var(--cpu-yellow);
+  clip-path: inset(12% 0 70% 0);
+  animation: cpuGlitchA 4s steps(1, end) infinite;
+}
+
+.cpu-word__glitch::after {
+  color: var(--cpu-paper);
+  clip-path: inset(66% 0 24% 0);
+  animation: cpuGlitchB 4s steps(1, end) infinite;
+}
+
+.cpu-word--on .cpu-word__glitch {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpu-word__fill {
+    clip-path: inset(0 0 0 0);
+    transition: none;
+  }
+
+  /* same specificity as the rule that shows it (.cpu-word--on .cpu-word__glitch) */
+  .cpu-word__glitch,
+  .cpu-word--on .cpu-word__glitch {
+    display: none;
+  }
+}
+
+@keyframes cpuGlitchA {
+  0% { opacity: 1; transform: translateX(-4px); }
+  3% { opacity: 1; transform: translateX(4px); }
+  5% { opacity: 1; transform: translateX(-2px); }
+  8%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes cpuGlitchB {
+  0% { opacity: 1; transform: translateX(4px); }
+  3% { opacity: 1; transform: translateX(-4px); }
+  5% { opacity: 1; transform: translateX(2px); }
+  8%, 100% { opacity: 0; transform: none; }
+}
+
+/* Caret — a block the height of the capitals, sitting on the baseline
+   (the stacked word's line box is 0.85em with ~0.12em below the baseline) */
+.cpu-caret {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.1em;
+  height: 0.7em;
+  margin-left: 0.08em;
+  margin-bottom: 0.1em;
+  background: var(--cpu-yellow);
+  animation: cpuBlink 1.1s steps(1, end) infinite;
+}
+
+@keyframes cpuBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Square markers that flip on hover/focus (activity links, people tiles, member GitHub link) */
+.cpu-marker {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--cpu-yellow);
+  box-shadow: 0 0 0 1px var(--cpu-ink);
+  transition: transform 0.25s var(--cpu-ease-spring);
+}
+
+:is(a, button, article, .member-card):is(:hover, :focus-within) > .cpu-marker,
+:is(a, button, article, .member-card):is(:hover, :focus-within) .cpu-marker {
+  transform: rotate(90deg) scale(1.3);
+}
+
+/* Square monospace tags used by the custom components */
+.cpu-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--cpu-yellow);
+  color: var(--cpu-ink);
+  font: 700 0.75rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.cpu-tag__sq {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--cpu-ink);
+}
+
+.cpu-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  font: 400 0.6875rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
 }

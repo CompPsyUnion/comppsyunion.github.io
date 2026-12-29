@@ -1,172 +1,96 @@
 # Content Guide
 
-This guide explains how to manage content for a site built from the **markuxt template**. It applies to any lab/institute site cloned from this template.
+This guide explains how to edit the content of the CPU homepage — the site of **Computer
+Psycho Union (CPU, 宁诺计算机爱好者协会)** built with [Nuxt 4](https://nuxt.com) and
+[@markuxt/markuxt](https://github.com/markuxt/markuxt). Code lives at the repository root;
+`src/` is the Nuxt Content root and holds only Markdown, the i18n dictionaries and static
+assets. Each content directory also has its own `readme.md` with the exact frontmatter
+reference — this page is the overview.
 
 ## Directory Structure
 
 ```bash
 src/
-├── i18n/                     # Internationalization dictionaries
-│   ├── en.json               # English UI strings
-│   └── zh-CN.json            # Simplified Chinese UI strings
-├── members/                  # Team member profiles
-│   ├── staff/                # Faculty and staff
-│   │   └── assets/           # Staff photos (WebP/JPG)
-│   ├── research-students/    # PhD and research students
-│   ├── research-assistants/  # Research assistants
-│   └── alumni/               # Former members
-├── news/                     # News and announcements
-├── publications/             # Research publications by year
-├── projects/                 # Research projects
-│   └── {project-slug}/
-│       ├── index.md          # Project content
-│       └── assets/           # Project images, SVGs, videos
-├── positions/                # Open positions
+├── i18n/                     # UI strings: en.json, zh-CN.json (same keys in both)
+├── members/                  # Public profiles, one folder per group
+│   ├── ec/                   # Executive Committee (主席团), by academic year
+│   ├── tech/                 # Tech Group (技术部): speakers, contributors, members
+│   └── readme.md
+├── projects/                 # Public repositories of the organisation + readme.md
+├── news/                     # Dated posts about public events + readme.md
+├── positions/                # The "Join us" recruitment page + readme.md
 └── public/
-    └── images/               # Static images (logo, carousel, etc.)
-```
-
-### Asset Co-location
-
-Images and media are stored alongside the content that uses them, inside `assets/` subdirectories.
-
-**Shared category assets** — single-file content types (members, publications, news):
-
-```bash
-src/members/staff/
-  jane-doe.md                # image: assets/jane-doe.webp
-  assets/
-    jane-doe.webp
-```
-
-**Per-content assets** — folder-based content (projects):
-
-```bash
-src/projects/my-project/
-  index.md                   # image: assets/banner.svg
-  assets/
-    banner.svg
-    photo.jpg
-```
-
-In Markdown, reference co-located assets with relative paths:
-
-```markdown
-![Project Banner](./assets/banner.svg)
+    ├── images/               # logo, favicon, neutral avatar, news photos
+    └── fonts/                # self-hosted Archivo Black + JetBrains Mono
 ```
 
 ## Content Types
 
-### Members (`/members`)
+| Route                            | Directory        | Key fields                                                                                 | Guide                  |
+| -------------------------------- | ---------------- | ------------------------------------------------------------------------------------------ | ---------------------- |
+| `/members/<group>/<slug>`        | `src/members/`   | `name`, `role` (dated), `category`, `order`, `github`, `interests`                         | `members/readme.md`    |
+| `/projects`, `/projects/<slug>`  | `src/projects/`  | `title`, `description`, `status`, `year`, `tags`, `repo`, `demo`, `license`, `home_order` | `projects/readme.md`   |
+| `/news`, `/news/<slug>`          | `src/news/`      | `title`, `date` (quoted `YYYY-MM-DD`), `tags`, `description`                               | `news/readme.md`       |
+| `/positions`, `/positions/<slug>` | `src/positions/` | `title`, `description`, `type`, `requirements`, `email`                                     | `positions/readme.md`  |
 
-Team member profiles organized by category: **staff**, **research-students**, **research-assistants**, **alumni**.
+Publications are not part of this site (`/publications` answers with the 404 page).
 
-**Key fields**: `name`, `role`, `email`, `image`, `category`, `order`
+## Rules that matter most
 
-### News (`/news`)
+- **Only public information.** No personal contact details, private repositories, access
+  codes or internal addresses. A link to a private repository is a 404 for every visitor.
+- **Members** are listed only if they are already public; a role is written as published and
+  always carries the academic year (`President, AY2026/27`). Every profile uses the shared
+  neutral avatar — no photos of individuals. The Executive Committee is listed by academic
+  year with one profile per person; a member who also spoke at a weekly session is listed
+  under the Committee, not under the speakers.
+- **Projects** are public repositories of the [CompPsyUnion](https://github.com/CompPsyUnion)
+  organisation. `demo` must be a live demo site (check it returns 200); `license` only when
+  the repository states it.
+- **News** needs a quoted `date`; the listing drops items without one. Credit photo sources
+  in a caption and link the original article.
+- **Facts** come from public sources (official UNNC pages, the organisation's public
+  repositories). If a fact is not public, leave it out rather than guessing.
 
-News articles and announcements.
+## Adding new content
 
-**Key fields**: `title`, `date`, `tags`, `description`
+1. Find the directory of the content type and read its `readme.md`.
+2. Create a new `.md` file (copy the frontmatter of an existing file).
+3. Fill in the fields and write the Markdown body.
+4. Commit and push — changes deploy automatically.
 
-### Publications (`/publications`)
+To hide a file from a listing, set `_hidden: true` in its frontmatter.
 
-Research publications organized by year.
+## Images
 
-**Key fields**: `title`, `authors`, `year`, `doi`, `venue`, `keywords`
-
-### Projects (`/projects`)
-
-Research projects with status tracking.
-
-**Key fields**: `title`, `description`, `status`, `year`, `image`, `funded`
-
-**Status options**: `open`, `ongoing`, `completed`, `maintained`
-
-### Positions (`/positions`)
-
-Open positions for recruitment.
-
-**Key fields**: `title`, `description`, `type`, `requirements`, `email`
-
-## Adding New Content
-
-1. Navigate to the appropriate content directory.
-2. Create a new `.md` file (copy the frontmatter from an existing file or the directory's `readme.md` template).
-3. Fill in the required and optional fields.
-4. Write your content in Markdown below the frontmatter.
-5. Commit and push — changes deploy automatically.
-
-### Single-file vs. Folder Content
-
-Both patterns are available for **all content types** (members, news, publications, projects, positions):
-
-| Pattern             | When to use                                 | Example                                    |
-|---------------------|---------------------------------------------|--------------------------------------------|
-| Single `.md` file   | Simple content, no dedicated assets         | `news/my-article.md`                       |
-| Folder + `index.md` | Content with its own images/videos/diagrams | `projects/my-project/index.md` + `assets/` |
-
-Use the folder pattern whenever you need assets scoped to a single piece of content (avoiding naming collisions with other files in the same directory).
-
-## Hiding Content
-
-To hide a file from a listing (e.g. template/example files):
-
-```yaml
----
-_hidden: true
----
-```
-
-## Image Guidelines
-
-- **Members**: 400×400px (square), WebP preferred
-- **Projects**: 800×600px or 1200×800px, SVG for diagrams, WebP/JPG for photos
-- **News**: 800×450px (16:9), WebP recommended
-- **Naming**: lowercase, hyphenated filenames matching the content slug
+Images go in `src/public/images/` (WebP or JPEG, at most 300 KB each), referenced with an
+absolute path inside a raw `<figure>` block that credits the source (see
+`src/news/readme.md`). Never hot-link images from other sites; use lowercase, hyphenated
+filenames.
 
 ## Internationalization (i18n)
 
-The site supports English (`en`) and Simplified Chinese (`zh-CN`). Language is auto-detected from the browser and can be switched via the header toggle.
+The site is available in English (`en`, the default) and Simplified Chinese (`zh-CN`); the
+choice is made in the header and kept in a cookie.
 
-### UI Strings
+### UI strings
 
-All UI strings are stored in `src/i18n/`:
+All UI strings live in `src/i18n/`: `en.json` and `zh-CN.json`. Keep the dot-namespaced keys
+identical in both files and write real Chinese copy (not English left-overs).
 
-- `en.json` — English
-- `zh-CN.json` — Simplified Chinese
+### Content locale
 
-To add or update a UI string, edit both files. Keep the dot-namespaced keys identical across locales.
-
-### Content Locale
-
-Localize a Markdown file by adding a locale suffix:
-
-| Filename        | Locale             |
-|-----------------|--------------------|
-| `page.md`       | English (default)  |
-| `page.zh-CN.md` | Simplified Chinese |
-
-**Localizing a member profile:**
+Localize a Markdown file by adding a locale suffix: `page.md` is the English default and
+`page.zh-CN.md` the Chinese variant. The variant may be partial — fields it does not declare
+are inherited from the default file.
 
 ```bash
-src/members/staff/
-  jane-doe.md           # English (default)
-  jane-doe.zh-CN.md     # Chinese translation
-  assets/
-    jane-doe.webp       # Shared photo
-```
-
-**Localizing a project:**
-
-```bash
-src/projects/my-project/
-  index.md              # English (default)
-  index.zh-CN.md        # Chinese translation
-  assets/               # Shared assets
-    banner.svg
+src/members/ec/
+  robert-he.md            # English (default)
+  robert-he.zh-CN.md      # Chinese name, role and biography
 ```
 
 ## Deployment
 
-Content changes are automatically deployed when pushed to the `main` branch via GitHub Actions.
+Content changes are deployed automatically when pushed to the `main` branch via GitHub
+Actions (see the README for both workflows).

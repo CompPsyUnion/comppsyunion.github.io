@@ -14,12 +14,18 @@ on:
   #   branches: [main]
   #   paths:
   #     - 'src/**'
+  #     - 'pages/**'
+  #     - 'components/**'
+  #     - 'composables/**'
+  #     - 'plugins/**'
+  #     - 'layouts/**'
   #     - 'styles/**'
   #     - 'nuxt.config.ts'
   #     - 'package.json'
   #     - 'pnpm-lock.yaml'
   #     - 'pnpm-workspace.yaml'
   #     - 'tsconfig.json'
+  #     - 'app.config.ts'
   #     - '.github/workflows/edgeone.yml'
   workflow_dispatch:
     inputs:

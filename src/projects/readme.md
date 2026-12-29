@@ -1,60 +1,55 @@
 ---
-# ============================================================
-# Project Frontmatter Configuration Guide
-# ============================================================
-
-# _hidden [Internal]: Hide this file from the project list
-# This is a template file, set to true to prevent it from appearing in the list
+# Project frontmatter guide. `_hidden` keeps this file out of the listing.
 _hidden: true
-
-# title [Required]: Project title
-title: Demo Project
-
-# description [Optional]: Short description displayed on the project card
-description: A demonstration project showcasing all available frontmatter options
-
-# status [Optional]: Project status, supports four values:
-#   - open      : Open for applications (recruiting without funding) - Yellow badge
-#   - ongoing   : Ongoing (recruiting with funding) - Blue badge with pulse animation
-#   - completed : Completed (no longer recruiting) - Green badge
-#   - maintained: Maintained (project still under maintenance) - Purple badge
-status: ongoing
-
-# year [Optional]: Project year
-year: 2025
-
-# image [Optional]: Project cover image path
-# Recommended size: 800x600px or 1200x800px
-# Supported formats: WebP (recommended), JPG, PNG
-# Image location: alongside the markdown file in content/ (synced to public/_content/ at build time)
-image: /images/logo.png
-
-# funded [Optional]: Whether the project has funding support
-# When set to true, a "Funded" badge will be displayed on the project card
-funded: true
 ---
 
-## Project Overview
+One Markdown file per public repository under `src/projects/`, plus a
+`<file>.zh-CN.md` variant with the Chinese title, description and body. Only public
+repositories of the [CompPsyUnion](https://github.com/CompPsyUnion) organisation are
+listed — never link a private repository (visitors get a 404).
 
-Write your detailed project description here. Markdown format is fully supported.
+## Frontmatter
 
-### Key Features
+```yaml
+---
+title: Docker Tutorial            # Required
+description: "One or two lines shown on the card and as the meta description."
+status: maintained                # open | ongoing | completed | maintained (see below)
+year: 2025                        # Optional — number, only when known
+tags:                             # Optional — technology chips
+  - Python
+  - Docker
+repo: docker-tutorial             # Optional — organisation-relative repository name
+demo: https://comppsyunion.github.io/debate-timer/     # Optional — only live demo sites (never a 404)
+license: MIT                      # Optional — only when the README states it
+home_order: 3                     # Optional — 1-6 places the project on the home-page grid
+---
+```
 
-- Feature 1: Describe your first key feature
-- Feature 2: Describe your second key feature
-- Feature 3: Describe your third key feature
+## Status semantics
 
-### Research Areas
+| `status`     | Label       | Meaning                                                   |
+| ------------ | ----------- | --------------------------------------------------------- |
+| `open`       | Open        | Accepting issues and pull requests — jump in              |
+| `ongoing`    | Active      | In active use this academic year                          |
+| `completed`  | Archived    | Finished — kept online for reference                      |
+| `maintained` | Maintained  | Stable, with fixes when needed                            |
 
-Describe the research areas and methodologies used in this project.
+## Body
 
-### Publications
+Two to four sentences on what the project is and how CPU uses it in its sessions and
+events, then a short **Get started** list linking the repository and, when there is
+one, the live demo. The detail page renders `repo`, `demo`, `tags` and `license` as
+link buttons and chips above the body, so do not repeat them as a table.
 
-List any publications related to this project:
+## Chinese variant
 
-1. Paper Title 1 - Journal Name, 2024
-2. Paper Title 2 - Conference Name, 2024
+`<file>.zh-CN.md` overrides `title`, `description` and the body; `status`, `year`,
+`tags`, `repo`, `demo`, `license` and `home_order` are inherited from the default file.
 
-### Contact
-
-For more information, please contact [email@example.com](mailto:email@example.com).
+```yaml
+---
+title: Docker 教程
+description: "用一个真实的多容器 Flask + MySQL 应用学习 Docker 与 Docker Compose，在 GitHub Codespaces 里一条命令即可跑起来。"
+---
+```
