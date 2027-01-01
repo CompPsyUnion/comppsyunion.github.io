@@ -3,7 +3,6 @@
     <div class="container">
       <SectionTitle
         :level="2"
-        :overline="t('cpu.people.overline')"
         :title="t('cpu.people.title')"
         :description="t('cpu.people.description')"
       />
@@ -16,11 +15,12 @@
         >
           <NuxtLink :to="member._path" class="cpu-people__tile">
             <img
+              v-if="member.image"
               class="cpu-people__avatar"
               :src="avatarSrc(member)"
               alt=""
-              width="64"
-              height="64"
+              width="48"
+              height="48"
               loading="lazy"
               decoding="async"
             />
@@ -31,15 +31,12 @@
                 member.role || member.title
               }}</span>
             </span>
-            <i class="cpu-marker cpu-people__marker" aria-hidden="true"></i>
           </NuxtLink>
         </div>
-        <!-- The link to the full Members page closes the grid as one more tile,
-             so the current Executive Committee (seven members) never leaves a
-             lone card on the last row. -->
+        <!-- The link to the full Members page closes the roster as one more row. -->
         <div data-reveal :style="{ '--i': members.length % 3 }">
           <NuxtLink
-            to="/members/ec"
+            to="/members/all"
             class="cpu-people__tile cpu-people__tile--cta"
           >
             <span class="cpu-people__cta-mark" aria-hidden="true">
@@ -56,7 +53,6 @@
                 t("cpu.people.ctaHint")
               }}</span>
             </span>
-            <i class="cpu-marker cpu-people__marker" aria-hidden="true"></i>
           </NuxtLink>
         </div>
       </div>
@@ -86,67 +82,53 @@ const avatarSrc = (member: Record<string, any>) =>
 </script>
 
 <style scoped>
+/* the committee as a two-column roster: one person per ruled row */
 .cpu-people__grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--spacing-lg) var(--spacing-xl);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-2xl);
+  border-top: 1px solid var(--color-primary);
 }
 
 .cpu-people__tile {
-  position: relative;
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: auto 1fr auto;
   gap: var(--spacing-md);
   align-items: center;
-  height: 100%;
-  padding: var(--spacing-md);
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-border);
   color: inherit;
   text-decoration: none;
-  transition:
-    transform var(--transition-base) var(--cpu-ease-out),
-    box-shadow var(--transition-base) var(--cpu-ease-out),
-    border-color var(--transition-base) var(--cpu-ease-out);
 }
 
-.cpu-people__tile:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-primary);
+.cpu-people__tile:hover .cpu-people__name {
+  color: var(--cpu-yellow);
+  text-decoration: underline;
+  text-decoration-color: var(--cpu-yellow);
+  text-decoration-thickness: 2px;
 }
 
 .cpu-people__avatar {
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
   object-fit: cover;
-  box-shadow: 3px 3px 0 var(--cpu-yellow);
-}
-
-/* The "Meet the team" tile: same chrome, dashed rule instead of a card edge
-   and an arrow block where the avatar would be. */
-.cpu-people__tile--cta {
-  border-style: dashed;
 }
 
 .cpu-people__cta-mark {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: 48px;
+  height: 48px;
   color: var(--cpu-yellow);
-  background: var(--cpu-black);
-  box-shadow: 3px 3px 0 var(--cpu-yellow);
-  transition:
-    color var(--transition-base) var(--cpu-ease-out),
-    background var(--transition-base) var(--cpu-ease-out);
 }
 
 .cpu-people__tile--cta:hover .cpu-people__cta-mark {
-  color: var(--cpu-black);
-  background: var(--cpu-yellow);
+  transform: translateX(4px);
+}
+
+.cpu-people__cta-mark {
+  transition: transform var(--transition-base) var(--cpu-ease-out);
 }
 
 .cpu-people__text {
@@ -159,37 +141,25 @@ const avatarSrc = (member: Record<string, any>) =>
 .cpu-people__name {
   font-family: var(--font-display);
   font-size: 1.0625rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.25;
   color: var(--color-primary);
 }
 
 .cpu-people__role {
-  font: 700 0.6875rem/1.4 var(--font-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-secondary);
+  font: 400 0.8125rem/1.4 var(--font-mono);
+  letter-spacing: 0.02em;
+  color: var(--color-text-muted);
 }
 
-.cpu-people__marker {
-  width: 6px;
-  height: 6px;
-}
-
-@media (max-width: 1023px) {
-  .cpu-people__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .cpu-people__grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cpu-people__tile:hover {
+  .cpu-people__tile--cta:hover .cpu-people__cta-mark {
     transform: none;
   }
 }

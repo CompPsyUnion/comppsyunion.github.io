@@ -2,20 +2,16 @@
   <section id="about" class="cpu-section cpu-about">
     <div class="container cpu-about__grid">
       <div class="cpu-about__copy">
-        <SectionTitle
-          :level="2"
-          :overline="t('cpu.about.overline')"
-          :title="t('cpu.about.title')"
-        />
+        <SectionTitle :level="2" :title="t('cpu.about.title')" />
         <p data-reveal>{{ t("cpu.about.p1") }}</p>
         <p data-reveal :style="{ '--i': 1 }">{{ t("cpu.about.p2") }}</p>
         <p class="cpu-about__affiliation" data-reveal :style="{ '--i': 2 }">
           <i class="cpu-marker" aria-hidden="true"></i>
           <span>
             {{ t("cpu.about.affiliation") }}
-            <a :href="societiesUrl" target="_blank" rel="noopener"
-              >{{ t("cpu.about.affiliationLink") }} ↗</a
-            >
+            <a :href="societiesUrl" target="_blank" rel="noopener">{{
+              t("cpu.about.affiliationLink")
+            }}</a>
           </span>
         </p>
       </div>
@@ -27,10 +23,7 @@
         :aria-label="t('cpu.about.structureTitle')"
       >
         <h3 class="cpu-about__structure-title">
-          <span class="cpu-tag"
-            ><i class="cpu-tag__sq" aria-hidden="true"></i
-            >{{ t("cpu.about.structureTitle") }}</span
-          >
+          {{ t("cpu.about.structureTitle") }}
         </h3>
         <ul class="cpu-about__bodies">
           <li
@@ -38,15 +31,12 @@
             :key="body.nameKey"
             class="cpu-about__body"
           >
-            <span class="cpu-tag cpu-about__body-name">{{
-              t(body.nameKey)
-            }}</span>
+            <span class="cpu-about__body-name">{{ t(body.nameKey) }}</span>
             <span class="cpu-about__body-alt">{{ t(body.altKey) }}</span>
             <span class="cpu-about__body-desc">{{ t(body.descKey) }}</span>
           </li>
         </ul>
         <p class="cpu-about__structure-note">
-          <span aria-hidden="true">&lt;/&gt;</span>
           {{ t("cpu.about.affiliationShort") }}
         </p>
       </aside>
@@ -122,13 +112,15 @@ const societiesUrl = computed(() =>
   background: var(--cpu-black);
   color: var(--cpu-paper);
   border-left: 2px solid var(--cpu-yellow);
-  box-shadow: var(--shadow-lg);
   padding: var(--spacing-xl);
 }
 
 .cpu-about__structure-title {
   margin: 0 0 var(--spacing-lg);
-  font: inherit;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .cpu-about__bodies {
@@ -163,6 +155,11 @@ const societiesUrl = computed(() =>
 .cpu-about__body-name {
   grid-column: 1 / -1;
   justify-self: start;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cpu-yellow);
 }
 
 .cpu-about__body-alt {
@@ -183,11 +180,6 @@ const societiesUrl = computed(() =>
   margin: var(--spacing-lg) 0 0;
   font: 400 0.75rem/1.5 var(--font-mono);
   color: var(--cpu-steel);
-}
-
-.cpu-about__structure-note span {
-  color: var(--cpu-yellow);
-  font-weight: 700;
 }
 
 @media (max-width: 1023px) {

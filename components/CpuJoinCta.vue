@@ -2,20 +2,6 @@
   <section id="join" class="cpu-join">
     <div class="container cpu-join__grid">
       <div class="cpu-join__main">
-        <span class="cpu-join__overline">
-          <i class="cpu-join__sq" aria-hidden="true"></i
-          >{{ t("cpu.join.overline") }}
-        </span>
-
-        <CpuMegaWord
-          class="cpu-join__word"
-          :word="t('cpu.join.word')"
-          size="section"
-          stroke="#111111"
-          fill="#111111"
-          bg="var(--cpu-yellow)"
-        />
-
         <h2 class="cpu-join__title">{{ t("cpu.join.title") }}</h2>
         <p class="cpu-join__p">{{ t("cpu.join.p1") }}</p>
         <p class="cpu-join__p cpu-join__p--muted">{{ t("cpu.join.p2") }}</p>
@@ -70,31 +56,6 @@ const { t } = useI18n();
   grid-template-columns: 1fr 1fr;
   gap: var(--spacing-2xl);
   align-items: center;
-}
-
-.cpu-join__overline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  background: var(--cpu-ink);
-  color: var(--cpu-yellow);
-  font: 700 0.75rem/1 var(--font-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.cpu-join__sq {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--cpu-yellow);
-}
-
-.cpu-join__word {
-  display: flex;
-  margin: var(--spacing-lg) 0 var(--spacing-sm);
-  margin-left: -0.04em;
 }
 
 .cpu-join__title {

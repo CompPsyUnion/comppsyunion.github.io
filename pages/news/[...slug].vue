@@ -3,6 +3,13 @@
     <!-- Back Button -->
     <div class="container">
       <NuxtLink to="/news" class="back-link">
+        <ArrowLeft
+          class="icon-inline"
+          theme="outline"
+          :size="16"
+          fill="currentColor"
+          :stroke-width="2"
+        />
         {{ t("news.backTo") }}
       </NuxtLink>
     </div>
@@ -72,6 +79,7 @@
 // layer's raw query returns both the English and the Chinese file of a post,
 // so the related grid showed the same story twice in two languages.
 import Help from "@icon-park/vue-next/es/icons/Help";
+import ArrowLeft from "@icon-park/vue-next/es/icons/ArrowLeft";
 
 const { t } = useI18n();
 const { $i18n } = useNuxtApp();
@@ -166,6 +174,7 @@ useHead({
 .back-link {
   display: inline-flex;
   align-items: center;
+  gap: var(--spacing-xs);
   padding: var(--spacing-sm) 0;
   font-size: 0.875rem;
   font-weight: 500;

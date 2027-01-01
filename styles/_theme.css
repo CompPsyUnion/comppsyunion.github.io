@@ -25,9 +25,6 @@
   --cpu-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --cpu-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --shadow-offset: #f7d447;
-  /* Canvas field colours (read by CpuChevronField via getComputedStyle) */
-  --cpu-field-bg: #0b0c11;
-  --cpu-field-glyph: #f7d447;
   /* Blueprint guides (--cpu-grid in light, a faint paper line in dark) */
   --cpu-guide: #e3d5a8;
   /* Stat numbers: outlined→solid words — ink on paper in light, yellow on black in dark */
@@ -724,9 +721,8 @@ body .error-page .btn.btn-primary:hover {
 }
 
 /* ============================================
-   Blueprint guides — the Marp page margin. Sections are full-width
-   `<section class="cpu-section">` wrappers around a `.container`; the two
-   dashed rules sit 32px outside the container edge when there is room.
+   Sections — full-width `<section class="cpu-section">` wrappers around a
+   `.container`; spacing only, no margin guides.
    ============================================ */
 
 .cpu-section {
@@ -739,30 +735,6 @@ body .error-page .btn.btn-primary:hover {
   .cpu-section {
     padding-top: var(--spacing-3xl);
     padding-bottom: var(--spacing-3xl);
-  }
-}
-
-.cpu-section::before,
-.cpu-section::after {
-  content: "";
-  position: absolute;
-  top: var(--spacing-md);
-  bottom: var(--spacing-md);
-  width: 0;
-  border-left: 2px dashed var(--cpu-guide);
-  pointer-events: none;
-  display: none;
-}
-
-@media (min-width: 1280px) {
-  .cpu-section::before {
-    display: block;
-    left: max(8px, calc((100% - 1280px) / 2 - 32px));
-  }
-
-  .cpu-section::after {
-    display: block;
-    right: max(8px, calc((100% - 1280px) / 2 - 32px));
   }
 }
 

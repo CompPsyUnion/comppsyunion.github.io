@@ -3,16 +3,15 @@
     <div class="container">
       <SectionTitle
         :level="2"
-        :overline="t('cpu.projects.overline')"
         :title="t('cpu.projects.title')"
         :description="t('cpu.projects.description')"
       />
-      <div class="cpu-projects__grid">
+      <div class="cpu-projects__list">
         <div
           v-for="(project, i) in projects"
           :key="project._path"
           data-reveal
-          :style="{ '--i': i % 3 }"
+          :style="{ '--i': i % 6 }"
         >
           <CpuProjectCard :project="project" />
         </div>
@@ -42,10 +41,8 @@ defineProps<{ projects: Array<Record<string, any>> }>();
 </script>
 
 <style scoped>
-.cpu-projects__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--spacing-xl);
+.cpu-projects__list {
+  border-top: 1px solid var(--color-primary);
 }
 
 .cpu-projects__cta {
@@ -56,11 +53,6 @@ defineProps<{ projects: Array<Record<string, any>> }>();
 }
 
 @media (max-width: 600px) {
-  .cpu-projects__grid {
-    grid-template-columns: 1fr;
-    gap: var(--spacing-lg);
-  }
-
   .cpu-projects__cta {
     flex-direction: column;
   }

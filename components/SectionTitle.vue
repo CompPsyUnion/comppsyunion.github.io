@@ -4,8 +4,7 @@
       <i class="section-title__sq" aria-hidden="true"></i>{{ overline }}
     </span>
     <component :is="headingTag" class="section-title__title">
-      {{ title
-      }}<span class="section-title__glyph" aria-hidden="true">&lt;/&gt;</span>
+      {{ title }}
     </component>
     <p v-if="description" class="section-title__description">
       {{ description }}
@@ -86,19 +85,6 @@ const headingTag = computed(() => (props.level === 2 ? "h2" : "h1"));
 /* CJK titles may break before the </> glyph and orphan it on a line of its own */
 :global(html[lang="zh-CN"]) .section-title__title {
   text-wrap: balance;
-}
-
-.section-title__glyph {
-  font: 700 0.5em/1 var(--font-mono);
-  letter-spacing: -0.05em;
-  color: var(--cpu-yellow);
-  margin-left: 0.25em;
-  vertical-align: 0.18em;
-  text-shadow: 2px 2px 0 var(--cpu-ink); /* keeps the yellow glyph legible on white */
-}
-
-html[data-color-mode="dark"] .section-title__glyph {
-  text-shadow: none;
 }
 
 .section-title__description {

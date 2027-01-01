@@ -11,7 +11,6 @@
       <div class="container">
         <SectionTitle
           :level="2"
-          :overline="t('news.overline')"
           :title="t('home.latestNews')"
           :description="t('home.newsDescription')"
         />
@@ -158,10 +157,61 @@ useHead({ title: pageTitle });
   overflow-x: clip; /* decorative layers never widen the page */
 }
 
+/* news as a ledger: date | title and excerpt, hairline rows instead of cards */
 .cpu-news__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--spacing-xl);
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--color-primary);
+}
+
+.cpu-news__grid > * {
+  display: block;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cpu-news__grid :deep(article.news-card.news-card) {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  column-gap: var(--spacing-lg);
+  row-gap: var(--spacing-xs);
+  padding: var(--spacing-md) 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.cpu-news__grid :deep(article.news-card.news-card:hover) {
+  border: 0;
+  box-shadow: none;
+  background: var(--color-bg-alt);
+  transform: none;
+}
+
+.cpu-news__grid :deep(.news-card__date) {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+
+.cpu-news__grid :deep(.news-card__link),
+.cpu-news__grid :deep(.news-card__excerpt),
+.cpu-news__grid :deep(.news-card__tags) {
+  grid-column: 2;
+}
+
+@media (max-width: 640px) {
+  .cpu-news__grid :deep(article.news-card.news-card) {
+    grid-template-columns: 1fr;
+  }
+
+  .cpu-news__grid :deep(.news-card__date) {
+    grid-row: auto;
+  }
+
+  .cpu-news__grid :deep(.news-card__link),
+  .cpu-news__grid :deep(.news-card__excerpt),
+  .cpu-news__grid :deep(.news-card__tags) {
+    grid-column: 1;
+  }
 }
 
 .cpu-news__cta {

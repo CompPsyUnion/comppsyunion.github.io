@@ -53,7 +53,7 @@ the i18n dictionaries and static assets.
 │   ├── positions/[...slug].vue #   layer page + h2 section headings (h1 → h2 → h3 outline)
 │   └── publications/           #   404 for the disabled publications section
 ├── components/                 # Site components (Cpu*) and deliberate layer overrides
-│   ├── Cpu*.vue                #   home sections, mega word, canvas chevron field, socials row
+│   ├── Cpu*.vue                #   home sections, mega word, socials row
 │   └── AppHeader, AppFooter, SectionTitle, MemberCard, NewsCard, LanguageSwitcher   # same-name replacements
 ├── composables/                # useBasePath (asset URLs honour app.baseURL), useReveal, useReducedMotion,
 │                               # useCpuActivities, useCpuSocials
@@ -161,13 +161,11 @@ The mode follows the system preference until the visitor uses the header toggle.
   `_theme.css` (buttons, list markers, focus ring, status filters, member cards). A component is
   copied into `components/` only when its markup has to change; the copy keeps the layer's
   class names so the same rules keep applying.
-- **Motion** — the hero's chevron field is a client-only canvas (`CpuChevronField` inside
-  `<ClientOnly>`, static SVG fallback): DPR capped at 2, pauses when the tab is hidden or the
-  canvas leaves the viewport, colours read from `--cpu-field-*` and refreshed when
-  `data-color-mode` changes. Scroll reveals are progressive (`html.js [data-reveal]`, revealed by
-  `useReveal` with a 4 s safety net), the outlined→solid mega words wipe with `clip-path`, and
-  `prefers-reduced-motion` turns all of it into static frames: one canvas frame, filled words,
-  nothing hidden. Only `transform`, `opacity` and `clip-path` animate.
+- **Motion** — scroll reveals are progressive (`html.js [data-reveal]`, revealed by `useReveal`
+  with a 4 s safety net), the outlined→solid mega words wipe with `clip-path`, and
+  `prefers-reduced-motion` turns all of it into static frames: filled words, nothing hidden.
+  Only `transform`, `opacity` and `clip-path` animate. Lists on the home page (activities,
+  projects, news) are ruled rows, not card grids; sections carry a title and a description only.
 - **Base path** — every custom asset URL goes through `useBasePath().withBase()`, internal links
   through `<NuxtLink>`, so the site also builds under a sub-path
   (`NUXT_PUBLIC_BASE_URL=/<repo>/`).
